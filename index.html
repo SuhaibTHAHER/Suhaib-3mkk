@@ -1,0 +1,2430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موقع الدراسة الاحترافي - التكنولوجيا</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #1a1a2e;
+  --secondary: #16213e;
+  --accent1: #0f3460;
+  --accent2: #e94560;
+  --accent3: #f5a623;
+  --accent4: #00b4d8;
+  --accent5: #06d6a0;
+  --accent6: #ff6b35;
+  --text: #e8e8e8;
+  --text-dim: #a8a8b3;
+  --card-bg: rgba(255,255,255,0.05);
+  --card-border: rgba(255,255,255,0.1);
+  --gradient1: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  --gradient-pink: linear-gradient(135deg, #e94560, #c2185b);
+  --gradient-blue: linear-gradient(135deg, #0f3460, #00b4d8);
+  --gradient-green: linear-gradient(135deg, #06d6a0, #118ab2);
+  --gradient-orange: linear-gradient(135deg, #f5a623, #ff6b35);
+  --shadow: 0 8px 32px rgba(0,0,0,0.4);
+  --radius: 16px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--primary);
+  color: var(--text);
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+/* ===== SCROLLBAR ===== */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--secondary); }
+::-webkit-scrollbar-thumb { background: var(--accent2); border-radius: 4px; }
+
+/* ===== HERO ===== */
+.hero {
+  background: var(--gradient1);
+  padding: 60px 20px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 3px solid var(--accent2);
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: radial-gradient(ellipse at center, rgba(233,69,96,0.1) 0%, transparent 60%);
+  animation: pulse 4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity: 0.5; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+.hero-badge {
+  display: inline-block;
+  background: var(--gradient-pink);
+  color: white;
+  padding: 6px 20px;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  letter-spacing: 1px;
+}
+.hero h1 {
+  font-size: 3rem;
+  font-weight: 900;
+  background: linear-gradient(135deg, #fff, var(--accent4), var(--accent5));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 15px;
+}
+.hero-sub {
+  font-size: 1.1rem;
+  color: var(--text-dim);
+  margin-bottom: 30px;
+}
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+.stat-item {
+  text-align: center;
+}
+.stat-num {
+  font-size: 2rem;
+  font-weight: 900;
+  color: var(--accent4);
+}
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-dim);
+}
+
+/* ===== NAV TABS ===== */
+.nav-tabs {
+  position: sticky;
+  top: 0;
+  background: rgba(22,33,62,0.95);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--card-border);
+  padding: 0 20px;
+  z-index: 1000;
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+}
+.nav-tab {
+  padding: 16px 22px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-dim);
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all 0.3s;
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active {
+  color: var(--accent4);
+  border-bottom-color: var(--accent4);
+}
+
+/* ===== SECTIONS ===== */
+.section { display: none; padding: 40px 20px; max-width: 1200px; margin: 0 auto; }
+.section.active { display: block; }
+
+/* ===== UNIT HEADER ===== */
+.unit-header {
+  border-radius: var(--radius);
+  padding: 30px;
+  margin-bottom: 30px;
+  position: relative;
+  overflow: hidden;
+}
+.unit-header.pink { background: linear-gradient(135deg, #2d0a1e, #5c1a2e); border-right: 5px solid var(--accent2); }
+.unit-header.blue { background: linear-gradient(135deg, #0a1628, #1a3460); border-right: 5px solid var(--accent4); }
+.unit-header h2 {
+  font-size: 2rem;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+.unit-header .lesson-num {
+  font-size: 0.85rem;
+  background: rgba(255,255,255,0.1);
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 50px;
+  margin-bottom: 10px;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+.card-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.card-icon {
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+.icon-pink { background: rgba(233,69,96,0.2); color: var(--accent2); }
+.icon-blue { background: rgba(0,180,216,0.2); color: var(--accent4); }
+.icon-green { background: rgba(6,214,160,0.2); color: var(--accent5); }
+.icon-orange { background: rgba(245,166,35,0.2); color: var(--accent3); }
+
+/* ===== DEFINITION BOX ===== */
+.def-box {
+  background: linear-gradient(135deg, rgba(0,180,216,0.1), rgba(6,214,160,0.1));
+  border-right: 4px solid var(--accent4);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+  margin: 12px 0;
+}
+.def-term {
+  font-weight: 700;
+  color: var(--accent4);
+  font-size: 1.05rem;
+}
+.def-text { color: var(--text); margin-top: 4px; }
+
+/* ===== NOTE BOX ===== */
+.note-box {
+  background: rgba(245,166,35,0.1);
+  border: 1px solid rgba(245,166,35,0.3);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 12px 0;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.note-icon { font-size: 1.3rem; flex-shrink: 0; }
+.note-text { font-size: 0.95rem; }
+
+/* ===== WARNING BOX ===== */
+.warn-box {
+  background: rgba(233,69,96,0.1);
+  border: 1px solid rgba(233,69,96,0.3);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+
+/* ===== ACTIVITY BOX ===== */
+.activity-box {
+  background: linear-gradient(135deg, rgba(6,214,160,0.1), rgba(0,180,216,0.1));
+  border: 1px solid rgba(6,214,160,0.3);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
+}
+.activity-title {
+  font-weight: 700;
+  color: var(--accent5);
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== STEPS ===== */
+.steps { counter-reset: step; list-style: none; }
+.steps li {
+  counter-increment: step;
+  position: relative;
+  padding-right: 50px;
+  margin-bottom: 14px;
+}
+.steps li::before {
+  content: counter(step);
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 34px; height: 34px;
+  background: var(--gradient-blue);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: white;
+}
+
+/* ===== TABLE ===== */
+.styled-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 16px 0;
+  font-size: 0.9rem;
+}
+.styled-table thead tr { background: var(--gradient-blue); }
+.styled-table th {
+  padding: 14px 16px;
+  text-align: right;
+  font-weight: 700;
+  color: white;
+  font-size: 0.9rem;
+}
+.styled-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--card-border);
+  text-align: right;
+}
+.styled-table tbody tr { background: rgba(255,255,255,0.03); }
+.styled-table tbody tr:hover { background: rgba(0,180,216,0.1); }
+.styled-table tbody tr:last-child td { border-bottom: none; }
+
+/* ===== COMPARISON TABLE ===== */
+.compare-grid {
+  display: grid;
+  gap: 15px;
+  margin: 15px 0;
+}
+.compare-grid.two-col { grid-template-columns: 1fr 1fr; }
+.compare-item {
+  border-radius: 12px;
+  padding: 18px;
+}
+.compare-item.blue-item { background: rgba(0,180,216,0.1); border: 1px solid rgba(0,180,216,0.3); }
+.compare-item.green-item { background: rgba(6,214,160,0.1); border: 1px solid rgba(6,214,160,0.3); }
+.compare-item.orange-item { background: rgba(245,166,35,0.1); border: 1px solid rgba(245,166,35,0.3); }
+.compare-item.pink-item { background: rgba(233,69,96,0.1); border: 1px solid rgba(233,69,96,0.3); }
+.compare-title {
+  font-weight: 700;
+  margin-bottom: 8px;
+  font-size: 1rem;
+}
+
+/* ===== CODE BLOCK ===== */
+.code-block {
+  background: #0d1117;
+  border: 1px solid #30363d;
+  border-radius: 10px;
+  padding: 16px;
+  margin: 12px 0;
+  font-family: monospace;
+  font-size: 0.88rem;
+  color: #58d68d;
+  direction: ltr;
+  text-align: left;
+  line-height: 1.6;
+  overflow-x: auto;
+}
+
+/* ===== HIGHLIGHT CHIPS ===== */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.chip {
+  padding: 4px 14px;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.chip-blue { background: rgba(0,180,216,0.2); color: var(--accent4); border: 1px solid rgba(0,180,216,0.4); }
+.chip-green { background: rgba(6,214,160,0.2); color: var(--accent5); border: 1px solid rgba(6,214,160,0.4); }
+.chip-pink { background: rgba(233,69,96,0.2); color: var(--accent2); border: 1px solid rgba(233,69,96,0.4); }
+.chip-orange { background: rgba(245,166,35,0.2); color: var(--accent3); border: 1px solid rgba(245,166,35,0.4); }
+
+/* ===== SECTION TITLE ===== */
+.sec-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 30px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--accent4);
+}
+.sec-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to left, transparent, var(--accent4));
+}
+
+/* ===== SUB TITLE ===== */
+.sub-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--accent3);
+  margin: 20px 0 10px;
+}
+
+/* ===== BULLET LIST ===== */
+.bullet-list { list-style: none; padding: 0; }
+.bullet-list li {
+  padding: 6px 0 6px 24px;
+  position: relative;
+  color: var(--text);
+}
+.bullet-list li::before {
+  content: '◆';
+  position: absolute;
+  right: 0;
+  color: var(--accent4);
+  font-size: 0.6rem;
+  top: 11px;
+}
+.bullet-list li strong { color: var(--accent5); }
+
+/* ===== EXAM SECTION ===== */
+.exam-q {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+.q-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px; height: 30px;
+  background: var(--gradient-pink);
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-left: 10px;
+  color: white;
+}
+.q-text { font-weight: 600; margin-bottom: 10px; color: var(--text); }
+.q-options { list-style: none; }
+.q-options li {
+  padding: 6px 0;
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+.q-options li.correct { color: var(--accent5); font-weight: 600; }
+.answer-box {
+  background: rgba(6,214,160,0.08);
+  border-right: 3px solid var(--accent5);
+  padding: 12px 16px;
+  margin-top: 12px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.9rem;
+}
+.answer-label { font-weight: 700; color: var(--accent5); margin-bottom: 4px; }
+
+/* ===== EXAM TYPE HEADER ===== */
+.exam-type {
+  background: var(--gradient-blue);
+  border-radius: 12px;
+  padding: 12px 20px;
+  margin: 24px 0 16px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ===== QUICK REVIEW ===== */
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+.review-card {
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid var(--card-border);
+}
+.review-card.rc-pink { background: linear-gradient(135deg, rgba(233,69,96,0.12), rgba(233,69,96,0.05)); border-color: rgba(233,69,96,0.3); }
+.review-card.rc-blue { background: linear-gradient(135deg, rgba(0,180,216,0.12), rgba(0,180,216,0.05)); border-color: rgba(0,180,216,0.3); }
+.review-card.rc-green { background: linear-gradient(135deg, rgba(6,214,160,0.12), rgba(6,214,160,0.05)); border-color: rgba(6,214,160,0.3); }
+.review-card.rc-orange { background: linear-gradient(135deg, rgba(245,166,35,0.12), rgba(245,166,35,0.05)); border-color: rgba(245,166,35,0.3); }
+.review-card-title {
+  font-weight: 700;
+  margin-bottom: 12px;
+  font-size: 1rem;
+}
+
+/* ===== FLOW DIAGRAM ===== */
+.flow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 12px 0;
+}
+.flow-item {
+  background: rgba(0,180,216,0.2);
+  border: 1px solid var(--accent4);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.flow-arrow { color: var(--accent3); font-size: 1.2rem; }
+
+/* ===== FRAME DIAGRAM ===== */
+.frame-diagram {
+  display: flex;
+  border: 2px solid var(--accent4);
+  border-radius: 8px;
+  overflow: hidden;
+  margin: 14px 0;
+  font-size: 0.85rem;
+  text-align: center;
+}
+.frame-cell {
+  padding: 10px 14px;
+  border-left: 1px solid rgba(255,255,255,0.2);
+  flex: 1;
+}
+.frame-cell:last-child { border-left: none; }
+.frame-cell.fcs-cell { background: rgba(233,69,96,0.2); color: var(--accent2); }
+.frame-cell.body-cell { background: rgba(6,214,160,0.1); color: var(--accent5); flex: 2; }
+.frame-cell.src-cell { background: rgba(0,180,216,0.1); color: var(--accent4); }
+.frame-cell.dst-cell { background: rgba(245,166,35,0.1); color: var(--accent3); }
+.frame-label { font-size: 0.7rem; color: var(--text-dim); display: block; margin-bottom: 4px; }
+
+/* ===== IP DIAGRAM ===== */
+.ip-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+.ip-cell {
+  background: rgba(0,180,216,0.1);
+  border: 2px solid var(--accent4);
+  border-radius: 8px;
+  padding: 12px;
+  text-align: center;
+}
+.ip-cell .val { font-size: 1.2rem; font-weight: 700; color: var(--accent4); }
+.ip-cell .bits { font-size: 0.7rem; color: var(--text-dim); }
+
+/* ===== BINARY TABLE ===== */
+.bin-table-wrap { overflow-x: auto; }
+
+/* ===== IMPORTANT BOX ===== */
+.important-box {
+  background: linear-gradient(135deg, rgba(233,69,96,0.1), rgba(245,166,35,0.1));
+  border: 1px solid rgba(233,69,96,0.4);
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin: 14px 0;
+}
+.important-box .imp-title {
+  font-weight: 700;
+  color: var(--accent2);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+/* ===== SUMMARY NIGHT ===== */
+.night-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.night-item {
+  background: var(--card-bg);
+  border-right: 4px solid var(--accent5);
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.night-num {
+  font-weight: 700;
+  color: var(--accent5);
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  min-width: 30px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 700px) {
+  .hero h1 { font-size: 1.8rem; }
+  .compare-grid.two-col { grid-template-columns: 1fr; }
+  .ip-grid { grid-template-columns: repeat(2, 1fr); }
+  .review-grid { grid-template-columns: 1fr; }
+}
+
+/* ===== PRINT ===== */
+@media print {
+  .nav-tabs { display: none; }
+  .section { display: block !important; page-break-before: always; }
+  body { background: white; color: black; }
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.card, .exam-q, .review-card, .def-box {
+  animation: fadeInUp 0.4s ease forwards;
+}
+
+/* ===== MAC FORMAT ===== */
+.mac-formats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 10px 0;
+}
+.mac-format {
+  background: rgba(245,166,35,0.1);
+  border: 1px solid rgba(245,166,35,0.3);
+  border-radius: 8px;
+  padding: 8px 16px;
+  font-family: monospace;
+  font-size: 0.9rem;
+  color: var(--accent3);
+}
+
+.section-divider {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--card-border), transparent);
+  margin: 30px 0;
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">📚 مادة التكنولوجيا | الصف الحادي عشر</div>
+  <h1>موقع الدراسة الاحترافي</h1>
+  <p class="hero-sub">ملخص شامل ومنظم للصفحات 39–51 و 93–105</p>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">2</div><div class="stat-label">وحدتان دراسيتان</div></div>
+    <div class="stat-item"><div class="stat-num">26</div><div class="stat-label">صفحة مدروسة</div></div>
+    <div class="stat-item"><div class="stat-num">4</div><div class="stat-label">أنشطة عملية</div></div>
+    <div class="stat-item"><div class="stat-num">100%</div><div class="stat-label">استعداد للامتحان</div></div>
+  </div>
+</div>
+
+<!-- NAV TABS -->
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="showTab('summary1')">📱 تطبيقات الهواتف</div>
+  <div class="nav-tab" onclick="showTab('summary2')">🌐 طبقات الشبكة</div>
+  <div class="nav-tab" onclick="showTab('quickreview')">⚡ مراجعة سريعة</div>
+  <div class="nav-tab" onclick="showTab('exam')">📝 امتحان تدريبي</div>
+  <div class="nav-tab" onclick="showTab('nightstudy')">🌙 ورقة الليلة</div>
+  <div class="nav-tab" onclick="showTab('answers')">✅ نموذج الإجابة</div>
+</div>
+
+<!-- ========= SECTION 1: تطبيقات الهواتف ========= -->
+<div class="section active" id="summary1">
+
+  <div class="unit-header pink">
+    <div class="lesson-num">الوحدة الثانية | الدرس الثاني</div>
+    <h2>📱 تطبيقات الهواتف الذكية</h2>
+    <p style="color:rgba(255,255,255,0.7)">الصفحات 39 – 51 | برنامج App Inventor</p>
+  </div>
+
+  <!-- مقدمة الدرس -->
+  <div class="sec-title">📌 مقدمة ومفاهيم أساسية</div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-pink">💡</div>لماذا تطبيقات الهواتف مهمة؟</div>
+    <ul class="bullet-list">
+      <li>أصبحت تطبيقات الهواتف تؤثر في حياتنا يومياً وتزداد أهميتها مع اتساع المجالات الحياتية</li>
+      <li>لم تعد برمجة التطبيقات مقتصرة على شركات البرمجة الكبيرة</li>
+      <li><strong>المبرمجون الأفراد</strong> أصبحوا قادرين على تصميم التطبيقات ونشرها على المنصات والمتاجر المختلفة</li>
+      <li>مئات الآلاف من التطبيقات المنتشرة اليوم برمجها شباب وهواة باستخدام أدوات تصميم مفتوحة المصدر</li>
+      <li>تعلم البرمجة في عمر مبكر يفيد في: التفكير المنطقي، الرياضيات، حل المشكلات، التقويم والتحليل، التواصل الاجتماعي والعمل الجماعي، والتعاون</li>
+    </ul>
+    <div class="note-box">
+      <span class="note-icon">❓</span>
+      <div class="note-text"><strong>سؤال الكتاب:</strong> كيف جعلت هذه التطبيقات من الهواتف المحمولة أدوات ذكية تؤثر في حياتنا؟</div>
+    </div>
+  </div>
+
+  <!-- App Inventor -->
+  <div class="sec-title">🛠️ برنامج App Inventor</div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-blue">📖</div>التعريف والخصائص</div>
+    <div class="def-box">
+      <div class="def-term">App Inventor</div>
+      <div class="def-text">برنامج يعتمد على سحب وإفلات الأدوات وقطع تُسمى <strong>اللبنات (Blocks)</strong> تحتوي على أكواد برمجية جاهزة، يمكن من خلال تجميعها وربطها بمنطق معين تصميم تطبيقات ذكية دون الحاجة لكتابة كود برمجي.</div>
+    </div>
+    <ul class="bullet-list">
+      <li>يُستخدم لتطوير تطبيقات لأجهزة <strong>الأندرويد</strong> (لأجهزة الهواتف الذكية الشخصية)</li>
+      <li>يشابه برنامج <strong>Scratch</strong> في الفكرة، لكنه يعمل على الأندرويد بينما Scratch على الحاسوب الشخصي</li>
+      <li>لا يحتاج إلى خبرة سابقة في البرمجة النصية</li>
+    </ul>
+    <div class="note-box">
+      <span class="note-icon">🎓</span>
+      <div class="note-text"><strong>هل تعلم:</strong> طوّرت جامعة MIT الأمريكية برنامج Scratch، وتوفر بناء برامج أخرى عليها. App Inventor طُوِّر من قِبَل جوجل ثم تحوّل إلى MIT وما زال الدعم مقتصراً على اللغة الإنجليزية.</div>
+    </div>
+    <div class="note-box">
+      <span class="note-icon">💬</span>
+      <div class="note-text"><strong>معلومة مهمة:</strong> يوفر موقعا Scratch وApp Inventor الفرصة لمستخدميهما لمشاركة إبداعاتهم وأفكارهم وتبادل الآراء والحصول على التغذية الراجعة.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-green">💻</div>تنصيب برنامج App Inventor</div>
+    <div class="compare-grid two-col">
+      <div class="compare-item blue-item">
+        <div class="compare-title">🌐 عبر الإنترنت (مباشرة)</div>
+        <ul class="bullet-list">
+          <li>يمكن استخدامه مباشرة من موقع البرنامج</li>
+          <li>يتطلب اتصالاً دائماً بالإنترنت</li>
+          <li>الرابط: <code style="font-size:0.8rem;color:var(--accent4)">http://ai2.appinventor.mit.edu</code></li>
+        </ul>
+      </div>
+      <div class="compare-item green-item">
+        <div class="compare-title">💾 تنصيب محلي (بدون إنترنت)</div>
+        <ul class="bullet-list">
+          <li>تحميل البرنامج من: <code style="font-size:0.8rem;color:var(--accent5)">http://appinv.us/aisetup_windows</code></li>
+          <li>يُفضَّل التنصيب لضمان العمل بدون إنترنت</li>
+          <li>قبل البدء: تأكد أن جهازك مجهز ببيئة Java</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note-box">
+      <span class="note-icon">⚠️</span>
+      <div class="note-text"><strong>مساعدة:</strong> قبل البدء باستخدام البرنامج تأكد أن جهازك مجهز ببيئة Java لكي يعمل بالشكل المطلوب.</div>
+    </div>
+  </div>
+
+  <!-- واجهتا البرنامج -->
+  <div class="sec-title">🖥️ واجهتا برنامج App Inventor</div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-orange">🎨</div>واجهتا البرنامج</div>
+    <div class="important-box">
+      <div class="imp-title">⭐ نقطة مهمة للامتحان</div>
+      يحتوي برنامج App Inventor على <strong>واجهتين</strong> يجب استخدامهما أثناء العمل لتطوير تطبيقاتك.
+    </div>
+    <div class="compare-grid two-col">
+      <div class="compare-item blue-item">
+        <div class="compare-title" style="color:var(--accent4)">🎨 واجهة التصميم (Designer)</div>
+        <ul class="bullet-list">
+          <li>تستخدم لبناء <strong>الشكل العام</strong> للبرنامج</li>
+          <li>تحتوي على قائمة الأدوات مثل: الأزرار، القوائم، أدوات الرسم والتصوير</li>
+          <li>من الأدوات المتقدمة: الحساسات، مواقع التواصل الاجتماعي، الفيديو، الربط</li>
+          <li>تستخدم <strong>السحب والإفلات</strong> على الشاشة</li>
+          <li>التحكم بخصائص كل أداة من خلال <strong>Properties</strong></li>
+        </ul>
+      </div>
+      <div class="compare-item green-item">
+        <div class="compare-title" style="color:var(--accent5)">🧩 واجهة البرمجة (Blocks)</div>
+        <ul class="bullet-list">
+          <li>تستخدم لبناء <strong>اللبنات البرمجية</strong> للتطبيق</li>
+          <li>إعطاء أوامر برمجية لكل جزء من التطبيق</li>
+          <li>تجميع اللبنات وربطها بمنطق معين</li>
+          <li>من أهم مزايا App Inventor: <strong>لا يحتاج كتابة أكواد برمجية</strong></li>
+          <li>يعتمد على تركيب قطع اللبنات أو إعطاء أوامر عامة لأوامر التحكم أو المنطق أو العمليات الحسابية</li>
+        </ul>
+      </div>
+    </div>
+    <div class="note-box">
+      <span class="note-icon">🔗</span>
+      <div class="note-text">للاطلاع على شرح تفصيلي لكل جزء برمجي: <code style="color:var(--accent4);font-size:0.8rem">http://appinventor.mit.edu/explore/ai2/support/blocks.html</code></div>
+    </div>
+  </div>
+
+  <!-- أدوات مهمة -->
+  <div class="sec-title">🧰 الأدوات والمكونات الرئيسية</div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-blue">🔧</div>الأدوات الأساسية في App Inventor</div>
+    <table class="styled-table">
+      <thead><tr><th>الأداة</th><th>المجموعة</th><th>الوظيفة</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Canvas</strong></td><td>Drawing and Animation</td><td>لوحة رسم - تُستخدم كخلفية للتطبيق</td></tr>
+        <tr><td><strong>Ball</strong></td><td>Drawing and Animation</td><td>نقطة/كرة متحركة - تمثل مواقع على الخريطة أو أي نقطة تفاعلية</td></tr>
+        <tr><td><strong>ImageSprite</strong></td><td>Drawing and Animation</td><td>صورة متحركة - تتكرر وتتغير بشكل عشوائي</td></tr>
+        <tr><td><strong>Clock</strong></td><td>Sensors</td><td>ساعة توقيت - تُستخدم للأحداث المتكررة بفترات زمنية</td></tr>
+        <tr><td><strong>Button</strong></td><td>User Interface</td><td>زر تفاعلي</td></tr>
+        <tr><td><strong>Label</strong></td><td>User Interface</td><td>نص ثابت أو متغير</td></tr>
+        <tr><td><strong>Notifier</strong></td><td>User Interface</td><td>إظهار لافتة توضيحية</td></tr>
+        <tr><td><strong>AccelerometerSensor</strong></td><td>Sensors</td><td>حساس تعرّف اهتزاز الهاتف الذكي (مخفية، لا تظهر على الشاشة)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-green">⏱️</div>خصائص أداة Clock</div>
+    <div class="important-box">
+      <div class="imp-title">⭐ مهم جداً للامتحان</div>
+      خصائص الكائن Clock1:
+    </div>
+    <table class="styled-table">
+      <thead><tr><th>الخاصية</th><th>القيمة</th><th>الوظيفة</th></tr></thead>
+      <tbody>
+        <tr><td><strong>TimerAlwaysFires</strong></td><td>✓ (محددة)</td><td>يعمل المؤقت دائماً</td></tr>
+        <tr><td><strong>TimerEnabled</strong></td><td>✓ (محددة)</td><td>تفعيل المؤقت</td></tr>
+        <tr><td><strong>TimerInterval</strong></td><td>1000</td><td>الفترة الزمنية بالميلي ثانية (1000 = ثانية واحدة)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-pink">🎯</div>خصائص ImageSprite - أدوات التحكم بالحركة</div>
+    <table class="styled-table">
+      <thead><tr><th>اللبنة البرمجية</th><th>الوظيفة</th></tr></thead>
+      <tbody>
+        <tr><td><strong>imageSprite1.Heading</strong></td><td>تعيين اتجاه الحركة (زاوية عشوائية من 1° إلى 90°)</td></tr>
+        <tr><td><strong>imageSprite1.Speed</strong></td><td>تحديد سرعة الحركة (عشوائي من 1 إلى 20)</td></tr>
+        <tr><td><strong>imageSprite1.Height</strong></td><td>تغيير طول الصورة (عشوائي × 4)</td></tr>
+        <tr><td><strong>imageSprite1.Width</strong></td><td>تغيير عرض الصورة (عشوائي × 4)</td></tr>
+        <tr><td><strong>imageSprite1.X</strong></td><td>تغيير الإحداثي السيني (من 1 إلى 200)</td></tr>
+        <tr><td><strong>imageSprite1.Y</strong></td><td>تغيير الإحداثي الصادي (من 1 إلى 400)</td></tr>
+        <tr><td><strong>random integer from</strong></td><td>من مجموعة Math - لتوليد رقم عشوائي بين رقمين</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- الأنشطة -->
+  <div class="sec-title">🎯 الأنشطة العملية</div>
+
+  <div class="activity-box">
+    <div class="activity-title">🗺️ نشاط (1): المدن الفلسطينية وأهم الآثار فيها</div>
+    <p><strong>الهدف:</strong> بناء تطبيق يعمل تطبيق حول المدن الفلسطينية المحتلة التي تمتلك العديد من الآثار التاريخية والمعالم، ولعمل تطبيق تعريفي بها يشكّل نقاط تشكّل مواقع المدن، وعند لمس النقطة يتم إظهار صورة المدينة الأثرية، وعند الضغط على صورة المدينة يتم إخفاؤها.</p>
+    <div class="sub-title">خطوات بناء التطبيق:</div>
+    <ol class="steps">
+      <li><strong>تحضير الصور ومعالجتها:</strong> ثلاث صور للمدن، وصورة خريطة فلسطين</li>
+      <li>
+        <strong>تصميم نافذة التطبيق:</strong><br>
+        - أداة <strong>Canvas</strong> من Drawing and Animation، تغيير خاصية width/Height لتكون ملء الشاشة<br>
+        - أداة <strong>Ball</strong> من نفس المجموعة: تمثل النقطة السوداء الدالة على المدينة، ضبط Radius = 5<br>
+        - أداة <strong>ImageSprite</strong>: تتكرر بعدد القرى وعدد النقاط السابقة، ضبط خاصية picture
+      </li>
+      <li>
+        <strong>تجميع اللبنات البرمجية:</strong><br>
+        - عند بدء التشغيل: تكون الشاشة تحمل الخريطة والنقاط فقط<br>
+        - اللبنة: <code>when Screen1.Initialize</code> → إخفاء صور المدن (Visible = false)<br>
+        - عند النقر على النقطة: <code>when nablus1.TouchDown</code> → إظهار الصورة (Visible = true)<br>
+        - عند النقر على الصورة: <code>when nablus.Touched</code> → إخفاء الصورة (Visible = false)
+      </li>
+    </ol>
+    <div class="note-box">
+      <span class="note-icon">💡</span>
+      <div class="note-text"><strong>ملاحظة:</strong> يمكن إضافة أو إظهار لافتة توضيحية باستخدام الأداة Notifier من مجموعة واجهة المستخدم User Interface</div>
+    </div>
+    <div class="note-box">
+      <span class="note-icon">💬</span>
+      <div class="note-text"><strong>نقاش:</strong> يمكن استخدام الفكرة السابقة في تصميم تطبيق حول اللباس التراثي في المدن الفلسطينية، عند الإشارة إلى موقع كل منها.</div>
+    </div>
+    <div class="note-box">
+      <span class="note-icon">🔄</span>
+      <div class="note-text"><strong>فكّر:</strong> استخدم الفكرة السابقة في عمل تطبيق حول أجزاء الجهاز الهضمي في الإنسان، بحيث يتم إظهار اسم الجزء وعبارة تعريفية به عند لمسه.</div>
+    </div>
+  </div>
+
+  <div class="activity-box">
+    <div class="activity-title">✨ نشاط (2): تطبيق شاشة افتتاحية</div>
+    <p><strong>الهدف:</strong> إضافة مساتٍ جمالية لتطبيقك؛ يمكن عمل شاشة افتتاحية تحتوي على مجموعة صور تتحرك باتجاهات عشوائية وتتغيّر سرعتها وأبعادها عشوائياً، وعند الضغط على الشاشة يتمّ التوقف عن الحركة، والدخول إلى الشاشة الرئيسية.</p>
+    <div class="sub-title">المكونات المطلوبة:</div>
+    <ul class="bullet-list">
+      <li>تحضير <strong>خمس صور</strong>: سمكة، طائر، بالون، سيارة، طفل كرتون</li>
+      <li>Canvas من Drawing and Animation (Height: fill Parent, Width: fill Parent)</li>
+      <li>أداة <strong>ImageSprite</strong> (العدد 5) بالقيمة 2، وخاصية picture لكل imageSprite</li>
+      <li>أداة <strong>Clock</strong> من Sensors - ضبط خصائصها كما في الشكل</li>
+      <li>إضافة شاشة ثانية للنافذة الرئيسية باستخدام <strong>add screen</strong>، للتنقل بين الشاشات في وضع التصميم</li>
+    </ul>
+    <div class="sub-title">خطوات تجميع اللبنات البرمجية:</div>
+    <ul class="bullet-list">
+      <li>تغيير اتجاه الصورة: random integer from 1 to 90</li>
+      <li>تغيير سرعة الصورة: random integer from 1 to 20</li>
+      <li>تغيير طول الصورة: random integer from 1 to 20 × 4</li>
+      <li>تغيير عرض الصورة: random integer from 1 to 20 × 4</li>
+      <li>تغيير الإحداثي السيني: random integer from 1 to 200</li>
+      <li>سحب الحدث <strong>clock.timer</strong> والخاص بالأداة Clock ووضع اللبنات البرمجية لصورة واحدة داخله، ليتم تنفيذها كلما مر زمن محدد</li>
+      <li>إكمال اللبنات البرمجية لباقي الصور كما في الصورة الأولى</li>
+      <li>لوقف الحركات: <code>when Canvas1.TouchUp → set Clock1.TimerEnabled to false</code></li>
+      <li>استخدام جملة الانتقال إلى الشاشة الثانية: <code>open another screen screenName "Screen2"</code></li>
+    </ul>
+    <div class="important-box">
+      <div class="imp-title">⭐ تفاصيل مهمة</div>
+      <ul class="bullet-list">
+        <li>الحدث <strong>clock1.Timer</strong>: يعمل على تكرار تنفيذ الجمل البرمجية كل فترة زمنية تساوي قيمة الخاصية <strong>TimeInterval</strong> التي تم تعيينها 1000 ميلي ثانية</li>
+        <li>اللبنة <strong>imageSprite1.Heading</strong>: لتعيين اتجاه الحركة</li>
+        <li>اللبنة <strong>imageSprite1.Speed</strong>: لتحديد سرعة الحركة</li>
+        <li>الأمر <strong>random integer from</strong> من مجموعة Math يستخدم لتوليد رقم عشوائي بين رقمين</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- معاينة التطبيق -->
+  <div class="sec-title">👁️ كيفية معاينة التطبيق</div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-pink">📱</div>ثلاث طرق لمعاينة التطبيق</div>
+    <div class="important-box">
+      <div class="imp-title">⭐ مهم للامتحان - حفظ الطرق الثلاث</div>
+      يمكن معاينة التطبيق بثلاث طرق:
+    </div>
+    <div style="display:grid; gap:14px; margin-top:14px;">
+      <div class="compare-item blue-item">
+        <div class="compare-title">🟦 الطريقة الأولى: المعاينة على جهاز الأندرويد مباشرة (عبر WiFi)</div>
+        <ul class="bullet-list">
+          <li>إذا كان لديك جهاز يعمل بنظام أندرويد ومتصل بالإنترنت</li>
+          <li>قم بتثبيت تطبيق <strong>MIT A12 Companion</strong> على الهاتف من متجر Play Store</li>
+          <li>لابد أن يكون هناك اتصال بالإنترنت لكل من الحاسوب والهاتف</li>
+          <li>من قائمة Connect افتح قائمتها بالبرنامج، ثم اختر <strong>AI Companion</strong></li>
+          <li>ثم عن طريق كاميرا الهاتف قم بعمل <strong>Scan QR code</strong> كما هو موضح في الشكل ثم Connect with code</li>
+          <li>حتى يعمل التطبيق على الهاتف</li>
+        </ul>
+      </div>
+      <div class="compare-item green-item">
+        <div class="compare-title">🟩 الطريقة الثانية: معاينة عبر كابل USB</div>
+        <ul class="bullet-list">
+          <li>مناسبة لمستخدمي App Inventor في حالة عدم توفر اتصال بالإنترنت على الجهاز المحمول</li>
+          <li>معاينة التطبيق على هاتف الأندرويد من خلال وصل الحاسوب بهاتف الأندرويد من خلال كابل <strong>USB</strong></li>
+          <li>افتح قائمة Connect بالبرنامج، ثم اختر <strong>USB</strong></li>
+        </ul>
+      </div>
+      <div class="compare-item pink-item">
+        <div class="compare-title">🟥 الطريقة الثالثة: Emulator (محاكي)</div>
+        <ul class="bullet-list">
+          <li>إذا لم يكن لديك جهاز أندرويد</li>
+          <li>يمكن معاينة التطبيق على جهاز الحاسوب عن طريق <strong>Emulator</strong></li>
+          <li>وهو عبارة عن هاتف افتراضي يعمل بنظام الأندرويد على جهاز الحاسوب</li>
+          <li>افتح قائمة Connect واختر <strong>Emulator</strong> وسيظهر لك صورة لجهاز محمول</li>
+          <li>وسيعمل تطبيقك داخله بشكل افتراضي</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- حفظ التطبيق -->
+  <div class="sec-title">💾 حفظ التطبيق وتحميله</div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-orange">💾</div>خطوات الحفظ والتحميل</div>
+    <ol class="steps">
+      <li>من قائمة المشروع <strong>Project</strong> قم باختيار حفظ التطبيق <strong>Save Project</strong></li>
+      <li>من قائمة <strong>Build</strong> قم باختيار <strong>Save .apk to my computer</strong></li>
+      <li>اختر المكان الذي تريد حفظ البرنامج فيه على حاسوبك واختر اسماً مناسباً له. ستجد الملف الذي اخترته بصيغة <strong>Apk</strong></li>
+      <li>يمكنك نقله إلى هاتفك المحمول أو هاتف صديقك وتجربة التطبيق</li>
+    </ol>
+    <div class="note-box">
+      <span class="note-icon">🔍</span>
+      <div class="note-text"><strong>بحث:</strong> ابحث من خلال شبكة الإنترنت عن ميزات صيغة APK للملفات الخاصة بتطبيقات أجهزة المحمول العاملة بنظام أندرويد وناقشها مع زملائك.</div>
+    </div>
+  </div>
+
+  <!-- نشاط 3 -->
+  <div class="activity-box">
+    <div class="activity-title">📳 نشاط (3): تطوير تطبيق (اهتزاز الهاتف الذكي ليتحدث)</div>
+    <p>قم بإدخال تطويرات على تطبيق (تحدث مع هاتفك الذكي) من خلال إضافة الأداة <strong>Accelerometer Sensor</strong> من مجموعة Sensors، حيث سيتم استخدامها ليتحدث كلما اهتزّ الهاتف الذكي.</p>
+    <div class="note-box">
+      <span class="note-icon">ℹ️</span>
+      <div class="note-text">مع العلم أن هذه الأداة <strong>مخفية</strong> ولا تظهر على شاشة الهاتف.</div>
+    </div>
+  </div>
+
+  <!-- القوالب الجاهزة -->
+  <div class="sec-title">📦 القوالب الجاهزة في App Inventor</div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-green">🗂️</div>تطوير تطبيقاتك باستخدام قوالب جاهزة</div>
+    <ul class="bullet-list">
+      <li>من أهم مزايا استعمال البرامج ومنصات مفتوحة المصدر هو توفير عدد كبير من البرامج والتطبيقات الجاهزة</li>
+      <li>يمكن الاستعانة بها بحيث يمكن مستخدموها استعمالها مجاناً والتعديل وتطويرها من برمجتها مجدداً</li>
+    </ul>
+    <div class="sub-title">للحصول على قوالب من Gallery:</div>
+    <ol class="steps">
+      <li>الضغط على <strong>Project</strong> ثم اختيار <strong>Import Project</strong></li>
+      <li>بالإمكان الحصول على مجموعة كبيرة من المشاريع الجاهزة والتعديل عليها من Gallery الموجودة في App Inventor</li>
+      <li>تستطيع الحصول على أي تطبيق للتعديل عليه من شبكة الانترنت شرط أن يكون امتداده <strong>.aia</strong>، وعند الحصول عليه تستطيع إضافته إلى حسابك عن طريق الأمر <strong>Import project (.aia) from my computer</strong> من قائمة Projects</li>
+    </ol>
+    <div class="note-box">
+      <span class="note-icon">❓</span>
+      <div class="note-text"><strong>سؤال مهم:</strong> ما الأمر الذي يساعدك على ارسال ملف aia من حسابك على App Inventor؟ / ما الفرق بين الامتدادين apk و aia؟</div>
+    </div>
+    <div class="answer-box" style="margin:8px 0 16px">
+      <div class="answer-label">✅ الإجابة:</div>
+      <strong>لإرسال/تصدير ملف .aia:</strong> من قائمة Projects اختر <strong>Export selected project (.aia) to my computer</strong><br><br>
+      <strong>الفرق بين .apk و .aia:</strong>
+      <table class="styled-table" style="font-size:0.82rem;margin-top:8px">
+        <thead><tr><th>الامتداد</th><th>الاستخدام</th><th>لمن؟</th></tr></thead>
+        <tbody>
+          <tr><td><strong>.apk</strong></td><td>ملف التطبيق الجاهز للتثبيت على أجهزة الأندرويد</td><td>المستخدم النهائي</td></tr>
+          <tr><td><strong>.aia</strong></td><td>ملف مشروع App Inventor القابل للتعديل والتطوير</td><td>المبرمج / للتبادل بين المبرمجين</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="compare-grid two-col" style="margin-top:12px">
+      <div class="compare-item blue-item">
+        <div class="compare-title">📄 ملف .aia</div>
+        <p>ملف المشروع القابل للتعديل والتطوير في App Inventor - يُستخدم للمشاركة مع المبرمجين</p>
+      </div>
+      <div class="compare-item green-item">
+        <div class="compare-title">📱 ملف .apk</div>
+        <p>ملف التطبيق الجاهز للتثبيت على أجهزة الأندرويد - المستخدم النهائي</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- نشاط 4 -->
+  <div class="activity-box">
+    <div class="activity-title">🎮 نشاط (4):</div>
+    <p>ابحث عن تطبيق لعبة، ثم تبادل ملفات aia مع زملائك، وابحث في البرمجة عن أفكار جديدة مفيدة.</p>
+  </div>
+
+  <!-- أسئلة الوحدة من الكتاب ص51 -->
+  <div class="sec-title">📋 أسئلة الوحدة (من الكتاب - ص51)</div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-pink">❓</div>س1 - اختر الجواب الصحيح</div>
+    <div class="exam-q">
+      <span class="q-num">1</span><span class="q-text">وحدة قياس سرعة المعالج:</span>
+      <ul class="q-options">
+        <li>أ- البايت</li>
+        <li class="correct">ب- الهيرتز ✓</li>
+        <li>ج- الميجابايت</li>
+        <li>د- 23 بت</li>
+      </ul>
+    </div>
+    <div class="exam-q">
+      <span class="q-num">2</span><span class="q-text">Core i7 يعتبر:</span>
+      <ul class="q-options">
+        <li>أ- معالج هاتف</li>
+        <li class="correct">ب- معالج حاسوب ✓</li>
+        <li>ج- شريحة هاتف</li>
+        <li>د- نظام تخزين</li>
+      </ul>
+    </div>
+    <div class="exam-q">
+      <span class="q-num">3</span><span class="q-text">App Store أبٌ ستور:</span>
+      <ul class="q-options">
+        <li>أ- متجر جوجل</li>
+        <li class="correct">ب- متجر أبل ✓</li>
+        <li>ج- هاتف ذكي</li>
+        <li>د- معالج ذكي</li>
+      </ul>
+    </div>
+    <div class="exam-q">
+      <span class="q-num">4</span><span class="q-text">نظام مفتوح المصدر:</span>
+      <ul class="q-options">
+        <li>أ- IOS</li>
+        <li class="correct">ب- Android ✓</li>
+        <li>ج- ويندوز</li>
+        <li>د- ويندوز 10</li>
+      </ul>
+    </div>
+    <div class="exam-q">
+      <span class="q-num">5</span><span class="q-text">imageSprite3 عبارة عن صورة تدرج في:</span>
+      <ul class="q-options">
+        <li>أ- Screen</li>
+        <li class="correct">ب- Canvas ✓</li>
+        <li>ج- Label</li>
+        <li>د- Button</li>
+      </ul>
+    </div>
+    <div class="exam-q">
+      <span class="q-num">6</span><span class="q-text">من خصائص الكائن Clock1:</span>
+      <ul class="q-options">
+        <li>أ- text</li>
+        <li class="correct">ب- TimerInterval ✓</li>
+        <li>ج- Speed</li>
+        <li>د- Radius</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-blue">✏️</div>س2 - أسئلة الفهم</div>
+    <div class="exam-q">
+      <span style="font-weight:600">أ- ما وظيفة الأمر gaidxd؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>
+        <strong>gaidxd</strong> هو اختصار لأمر <strong>"give a random integer different from"</strong> أي توليد رقم عشوائي مختلف عن قيمة معينة. يُستخدم في App Inventor لتوليد أرقام عشوائية ضمن نطاق محدد مع استثناء قيمة معينة لتفادي التكرار.
+      </div>
+    </div>
+    <div class="exam-q">
+      <span style="font-weight:600">ب- قارن بين الواقع الافتراضي والواقع المعزز؟</span>
+      <div class="answer-box">
+        <div class="answer-label">✅ الإجابة:</div>
+        <table class="styled-table" style="font-size:0.85rem;margin-top:8px">
+          <thead><tr><th>وجه المقارنة</th><th>الواقع الافتراضي (VR)</th><th>الواقع المعزز (AR)</th></tr></thead>
+          <tbody>
+            <tr><td>التعريف</td><td>بيئة رقمية كاملة تستبدل الواقع الحقيقي كلياً</td><td>إضافة عناصر رقمية فوق الواقع الحقيقي</td></tr>
+            <tr><td>الأجهزة</td><td>نظارات VR كـ Oculus</td><td>الهاتف الذكي والكاميرا</td></tr>
+            <tr><td>الواقع</td><td>يختفي الواقع الحقيقي تماماً</td><td>الواقع الحقيقي لا يزال ظاهراً</td></tr>
+            <tr><td>مثال</td><td>ألعاب VR، جولات افتراضية</td><td>تجربة قطع الأثاث في غرفتك عبر الهاتف</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="exam-q">
+      <span style="font-weight:600">ج- ما وظيفة اللبنات البرمجية التالية؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة (وظيفة كل لبنة):</div>
+        <ul class="bullet-list" style="margin-top:6px">
+          <li><strong>imageSprite1.Heading:</strong> تعيين اتجاه حركة الصورة بزاوية عشوائية من 1° إلى 90°</li>
+          <li><strong>imageSprite1.Speed:</strong> تحديد سرعة حركة الصورة بقيمة عشوائية من 1 إلى 20</li>
+          <li><strong>imageSprite1.Height:</strong> تغيير طول الصورة بقيمة عشوائية مضروبة في 4</li>
+          <li><strong>imageSprite1.Width:</strong> تغيير عرض الصورة بقيمة عشوائية مضروبة في 4</li>
+          <li><strong>imageSprite1.X:</strong> تغيير الموضع السيني (الأفقي) بشكل عشوائي من 1 إلى 200</li>
+          <li><strong>random integer from:</strong> من مجموعة Math - لتوليد رقم عشوائي صحيح بين رقمين محددين</li>
+          <li><strong>clock1.Timer:</strong> حدث يتكرر كل فترة زمنية (1000 ميلي ثانية) لتحريك الصور باستمرار</li>
+          <li><strong>Canvas1.TouchUp:</strong> حدث رفع الإصبع عن الشاشة، يُستخدم لإيقاف حركة الصور وفتح الشاشة التالية</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exam-q">
+      <span style="font-weight:600">د- ما الفرق بين الحدثين (TouchDown و Touched)؟</span>
+      <div class="answer-box">
+        <div class="answer-label">✅ الإجابة:</div>
+        <table class="styled-table" style="font-size:0.85rem;margin-top:8px">
+          <thead><tr><th>الحدث</th><th>متى يحدث؟</th><th>الاستخدام في الدرس</th></tr></thead>
+          <tbody>
+            <tr><td><strong>TouchDown</strong></td><td>لحظة أول تماس الإصبع مع الشاشة (الضغط الأولي)</td><td>عند لمس النقطة السوداء (Ball) → إظهار صورة المدينة</td></tr>
+            <tr><td><strong>Touched</strong></td><td>عند اللمس الكامل للكائن (ضغط وإفلات)</td><td>عند لمس صورة المدينة → إخفاء الصورة</td></tr>
+            <tr><td><strong>TouchUp</strong></td><td>لحظة رفع الإصبع عن الشاشة</td><td>رفع الإصبع عن Canvas → إيقاف الحركة والانتقال للشاشة التالية</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-green">🎯</div>س3 - صمّم التطبيقات الآتية</div>
+    <div class="exam-q">
+      <span style="font-weight:600">أ- يحتوي صورة خصائص أداة imageSprite وعند الضغط على الخاصية يعطي وظيفتها</span>
+      <div class="answer-box"><div class="answer-label">✅ الحل المقترح:</div>
+        <strong>واجهة Designer:</strong><br>
+        - Canvas كخلفية (ملء الشاشة)<br>
+        - ImageSprite بصورة تمثّل أداة imageSprite<br>
+        - Button لكل خاصية (Heading, Speed, Height, Width, X, Y)<br>
+        - Label لعرض وظيفة الخاصية<br>
+        <strong>واجهة Blocks:</strong><br>
+        - Button_Heading.Click → Label.Text = "تعيين اتجاه الحركة"<br>
+        - Button_Speed.Click → Label.Text = "تحديد سرعة الحركة"<br>
+        (وهكذا لكل خاصية)
+      </div>
+    </div>
+    <div class="exam-q">
+      <span style="font-weight:600">ب- يعمل على اظهار عددين عشوائيين محصورين بين 1 و10 يظهران في مربعات تسمية ويتغيران كل ثانية زمنية</span>
+      <div class="answer-box"><div class="answer-label">✅ الحل المقترح:</div>
+        <strong>واجهة Designer:</strong><br>
+        - Label1 و Label2 لعرض العددين<br>
+        - Clock1 (TimerInterval = 1000)<br>
+        <strong>واجهة Blocks:</strong>
+        <div class="code-block">when Clock1.Timer
+do  set Label1.Text to random integer from 1 to 10
+    set Label2.Text to random integer from 1 to 10</div>
+      </div>
+    </div>
+    <div class="exam-q">
+      <span style="font-weight:600">ج- يعمل كعداد للزمن بالثواني بحيث يتغير كل ثانية</span>
+      <div class="answer-box"><div class="answer-label">✅ الحل المقترح:</div>
+        <strong>واجهة Designer:</strong><br>
+        - Label1 لعرض العداد (نص ابتدائي = "0")<br>
+        - Clock1 (TimerInterval = 1000)<br>
+        <strong>واجهة Blocks:</strong>
+        <div class="code-block">Initialize global counter to 0
+
+when Clock1.Timer
+do  set global counter to (global counter + 1)
+    set Label1.Text to global counter</div>
+      </div>
+    </div>
+    <div class="exam-q">
+      <span style="font-weight:600">د- يعمل على اظهار صورة تتحرك عشوائياً لمدة 5 ثوانٍ ثم تختفي</span>
+      <div class="answer-box"><div class="answer-label">✅ الحل المقترح:</div>
+        <strong>واجهة Designer:</strong><br>
+        - Canvas (ملء الشاشة)<br>
+        - ImageSprite1 بصورة معينة<br>
+        - Clock1 (TimerInterval = 1000)<br>
+        - Clock2 (TimerInterval = 5000) لإخفاء الصورة بعد 5 ثواني<br>
+        <strong>واجهة Blocks:</strong>
+        <div class="code-block">when Clock1.Timer          ← كل ثانية
+do  set ImageSprite1.X to random integer from 1 to 200
+    set ImageSprite1.Y to random integer from 1 to 400
+    set ImageSprite1.Heading to random integer from 1 to 360
+
+when Clock2.Timer          ← بعد 5 ثوانٍ
+do  set ImageSprite1.Visible to false
+    set Clock1.TimerEnabled to false
+    set Clock2.TimerEnabled to false</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- ========= END SECTION 1 ========= -->
+
+<!-- ========= SECTION 2: طبقات الشبكة ========= -->
+<div class="section" id="summary2">
+
+  <div class="unit-header blue">
+    <div class="lesson-num">الوحدة الرابعة | الدرسان الأول والثاني</div>
+    <h2>🌐 شبكات الاتصال - طبقتا ربط البيانات والشبكة</h2>
+    <p style="color:rgba(255,255,255,0.7)">الصفحات 93 – 105 | عنوان MAC | LAN Switch | عنوان IP</p>
+  </div>
+
+  <!-- الطبقة الثانية -->
+  <div class="sec-title">🔗 الدرس الأول: الطبقة الثانية - طبقة ربط البيانات (ص93-102)</div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-blue">🌐</div>مقدمة الطبقة الثانية</div>
+    <div class="def-box">
+      <div class="def-term">طبقة ربط البيانات (Data Link Layer)</div>
+      <div class="def-text">الطبقة الثانية في نموذج OSI، تعمل على ضمان تنظيم عملية الإرسال على الوسائط المشتركة بين عدة أجهزة لضمان عدم تداخل الإشارات وضياعها. تسمى الرسالة في هذه الطبقة <strong>إطار (Frame)</strong>.</div>
+    </div>
+    <div class="important-box">
+      <div class="imp-title">⭐ المشكلة والحل</div>
+      <strong>المشكلة:</strong> هناك عدة أجهزة قد تتشارك استخدام نفس الوسيط لنقل بياناتها<br>
+      <strong>الحل:</strong> تأتي الطبقة الثانية لتنظيم عملية الإرسال على الوسائط المشتركة
+    </div>
+    <div class="sub-title">أجهزة الطبقة الثانية:</div>
+    <div class="chips">
+      <span class="chip chip-blue">أولاً: بطاقة واجهة الشبكة NIC</span>
+      <span class="chip chip-green">ثانياً: محول الشبكة المحلية LAN Switch</span>
+    </div>
+  </div>
+
+  <!-- بطاقة NIC -->
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-orange">🔌</div>أولاً: بطاقة واجهة الشبكة (NIC)</div>
+    <div class="def-box">
+      <div class="def-term">بطاقة واجهة الشبكة - Network Interface Card (NIC)</div>
+      <div class="def-text">الواجهة التي تربط جهاز الحاسوب بالوسيط - وهي لا تقوم بإرسال أي بيانات إلا بعد التأكد من خلو الوسيط من الإشارات.</div>
+    </div>
+    <ul class="bullet-list">
+      <li>تربط جهاز الحاسوب بالوسيط (سلكياً أو لاسلكياً)</li>
+      <li><strong>وظيفتها:</strong> لا تُرسِل أي بيانات إلا بعد التأكد من خلو الوسيط من الإشارات</li>
+      <li>تحتاج إلى <strong>عنونة</strong> لكل جهاز (إعطاء عنوان)</li>
+      <li>داخل الشبكة المحلية: العنونة الفيزيائية (MAC Address)</li>
+    </ul>
+    <div class="note-box">
+      <span class="note-icon">📝</span>
+      <div class="note-text">تساعد طبقة ربط البيانات في إنشاء نظام عنونة محلي (العنونة الفيزيائية) حيث يستخدم هذا العنوان لتحويل الإطار frame داخل حدود الشبكة. (العنونة المنطقية سنتعرف عليها في الدرس الثاني)</div>
+    </div>
+  </div>
+
+  <!-- عنوان MAC -->
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-pink">🏷️</div>عنوان MAC - Media Access Control</div>
+    <div class="important-box">
+      <div class="imp-title">⭐⭐ الأهم في الدرس - حفظ كامل</div>
+    </div>
+    <div class="def-box">
+      <div class="def-term">عنوان MAC (Media Access Control)</div>
+      <div class="def-text">أحد أنظمة العنونة الفيزيائية، يتم إنشاؤه من قِبَل المُصنِّع بشكل فيزيائي على بطاقة الشبكة عند إنتاجها. يكون هذا العنوان فريداً على مستوى جميع بطاقات الشبكة في العالم.</div>
+    </div>
+    <table class="styled-table">
+      <thead><tr><th>الخاصية</th><th>القيمة/التفصيل</th></tr></thead>
+      <tbody>
+        <tr><td>الحجم</td><td><strong>48 بت</strong></td></tr>
+        <tr><td>نظام التمثيل</td><td><strong>النظام السادس عشر (Hexadecimal)</strong></td></tr>
+        <tr><td>عدد الأرقام السداسية العشرية</td><td><strong>12 رقم</strong> (48 ÷ 4 = 12)</td></tr>
+        <tr><td>الفريدية</td><td>فريد لكل بطاقة في العالم</td></tr>
+        <tr><td>مصدر العنوان</td><td>يُنشئه المصنّع</td></tr>
+        <tr><td>مرتبط بـ</td><td>البطاقة الشبكية، تحافظ الأجهزة على عنوانها MAC الخاص بها مهما انتقلت من موقع إلى آخر ما دامت تستخدم نفس البطاقة</td></tr>
+        <tr><td>عدد العناوين الممكنة</td><td><strong>2⁴⁸ = 281.474.976.710.656</strong> عنوان مختلف</td></tr>
+      </tbody>
+    </table>
+
+    <div class="sub-title">صيغ تمثيل عنوان MAC:</div>
+    <div class="mac-formats">
+      <div class="mac-format">8C-DC-D4-43-37-EF</div>
+      <div class="mac-format">8C:DC:D4:43:37:EF</div>
+      <div class="mac-format">8CDCD4.4337EF</div>
+    </div>
+    <div class="note-box">
+      <span class="note-icon">⚠️</span>
+      <div class="note-text"><strong>ملاحظة مهمة:</strong> يعدّ تغيير عنوان MAC دليلاً على أن الجهاز مقلد وليس أصلياً.</div>
+    </div>
+  </div>
+
+  <!-- جدول التحويل ثنائي - سداسي عشري -->
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-green">🔢</div>جدول تحويل ثنائي ↔ سداسي عشري</div>
+    <div class="important-box">
+      <div class="imp-title">⭐ مهم: في النظام السادس عشر يتم تمثيل كل 4 بت برقم سداسي عشري واحد</div>
+    </div>
+    <div class="bin-table-wrap">
+      <table class="styled-table">
+        <thead><tr><th>Binary (ثنائي)</th><th>Hexadecimal (سداسي عشري)</th></tr></thead>
+        <tbody>
+          <tr><td>0000</td><td>0</td></tr>
+          <tr><td>0001</td><td>1</td></tr>
+          <tr><td>0010</td><td>2</td></tr>
+          <tr><td>0011</td><td>3</td></tr>
+          <tr><td>0100</td><td>4</td></tr>
+          <tr><td>0101</td><td>5</td></tr>
+          <tr><td>0110</td><td>6</td></tr>
+          <tr><td>0111</td><td>7</td></tr>
+          <tr><td>1000</td><td>8</td></tr>
+          <tr><td>1001</td><td>9</td></tr>
+          <tr><td>1010</td><td>A</td></tr>
+          <tr><td>1011</td><td>B</td></tr>
+          <tr><td>1100</td><td>C</td></tr>
+          <tr><td>1101</td><td>D</td></tr>
+          <tr><td>1110</td><td>E</td></tr>
+          <tr><td>1111</td><td>F</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="activity-box" style="margin-top:14px">
+      <div class="activity-title">🧮 نشاط (1): التحويل بين أنظمة العد</div>
+      <ul class="bullet-list">
+        <li>التحويل من النظام العشري إلى النظام الثنائي وبالعكس</li>
+        <li>التحويل بين النظام الثنائي والسداسي العشري وبالعكس</li>
+      </ul>
+      <div class="answer-box" style="margin-top:10px">
+        <div class="answer-label">✅ أمثلة على التحويل:</div>
+        <table class="styled-table" style="font-size:0.82rem;margin-top:6px">
+          <thead><tr><th>عشري</th><th>ثنائي</th><th>سداسي عشري</th></tr></thead>
+          <tbody>
+            <tr><td>10</td><td>0000 1010</td><td>A</td></tr>
+            <tr><td>15</td><td>0000 1111</td><td>F</td></tr>
+            <tr><td>255</td><td>1111 1111</td><td>FF</td></tr>
+            <tr><td>192</td><td>1100 0000</td><td>C0</td></tr>
+            <tr><td>168</td><td>1010 1000</td><td>A8</td></tr>
+          </tbody>
+        </table>
+        <strong>قاعدة التحويل من ثنائي إلى سداسي عشري:</strong> تُقسَّم البتات إلى مجموعات كل 4 بتات، ثم يُستبدل كل مجموعة بالرقم السداسي المقابل من الجدول.
+      </div>
+    </div>
+    <div class="activity-box" style="margin-top:14px">
+      <div class="activity-title">💻 نشاط (2): تحديد عنوان MAC على جهازك</div>
+      <p>كرر هذه الخطوات على نفس الجهاز ولكن بالاتصال بشبكات مختلفة (شبكة بيتك، مدرستك، منزل أقاربك). ما هي النتيجة؟ هل تغير عنوان MAC بتغير الشبكة؟ ناقش نتائجك وجد تفسيراً لها.</p>
+      <div class="answer-box" style="margin-top:8px">
+        <div class="answer-label">✅ الإجابة المتوقعة:</div>
+        <strong>النتيجة:</strong> لن يتغير عنوان MAC مهما تغيرت الشبكة.<br>
+        <strong>التفسير:</strong> لأن عنوان MAC عنوان <strong>فيزيائي</strong> مرتبط ببطاقة الشبكة (NIC) نفسها وليس بالشبكة التي يتصل بها الجهاز، لذا يبقى ثابتاً في جميع الشبكات طالما الجهاز يستخدم نفس البطاقة الشبكية.
+      </div>
+    </div>
+    <div class="note-box" style="margin-top:12px">
+      <span class="note-icon">🧮</span>
+      <div class="note-text">
+        <strong>سؤال الكتاب ص95:</strong> من خانة سداسية عشرية يتكون عنوان MAC، ما هو عدد العناوين التي يستطيع أن يغطيها؟<br>
+        <strong>✅ الحل:</strong> MAC = 48 بت → كل 4 بت = رقم سداسي → 48÷4 = 12 رقم سداسي<br>
+        عدد العناوين الممكنة = <strong>2⁴⁸ = 281,474,976,710,656</strong> عنوان مختلف
+      </div>
+    </div>
+  </div>
+
+  <!-- كيفية معرفة عنوان MAC -->
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-blue">🔍</div>كيفية معرفة عنوان MAC</div>
+    <div class="compare-grid two-col">
+      <div class="compare-item blue-item">
+        <div class="compare-title">💻 على Windows</div>
+        <ol class="steps">
+          <li>فتح موجه سطر الأوامر <strong>cmd</strong> داخل نافذة التشغيل <strong>Run</strong> في نظام Windows ثم اضغط على زر OK</li>
+          <li>من واجهة سطر الأوامر اكتب الأمر التالي: <strong>ipconfig /all</strong> ثم اضغط Enter</li>
+          <li>ستجد عنوان MAC في حقل <strong>Physical Address</strong></li>
+        </ol>
+      </div>
+      <div class="compare-item green-item">
+        <div class="compare-title">📱 على الأندرويد</div>
+        <ol class="steps">
+          <li>اضغط على أيقونة الإعدادات <strong>Settings</strong> الموجودة داخل قائمة التطبيقات</li>
+          <li>تظهر قائمة نختار منها <strong>About Device</strong> (حول الجهاز)</li>
+          <li>من قائمة حول الجهاز نختار البند <strong>Status</strong> (الحالة)</li>
+          <li>في قائمة الحالة تجد بنداً يوضح عنوان MAC للجهاز: <strong>Wi-Fi MAC address</strong></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- محول الشبكة LAN Switch -->
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-green">🔀</div>ثانياً: محول الشبكة المحلية (LAN Switch)</div>
+    <div class="def-box">
+      <div class="def-term">محول الشبكة (Switch)</div>
+      <div class="def-text">جهاز يقوم بربط مجموعة أجهزة في شبكة محلية بشكل نجمي (star) حيث يقوم بتنظيم مرور البيانات بين الأجهزة على الشبكة المحلية.</div>
+    </div>
+    <div class="def-box">
+      <div class="def-term">المخطط النجمي (Star Topology)</div>
+      <div class="def-text">مخطط يربط أجهزة الحاسوب عبر نقطة مركزية ترتبط بها جميع أجهزة الحاسوب.</div>
+    </div>
+    <ul class="bullet-list">
+      <li>من أهم أجهزة الشبكة التي تعمل في هذه الطبقة</li>
+      <li><strong>بنية الرسالة:</strong> تُسمى في هذه الطبقة <strong>إطاراً (Frame)</strong></li>
+    </ul>
+  </div>
+
+  <!-- بنية الإطار -->
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-pink">📦</div>بنية الرسالة (الإطار - Frame)</div>
+    <div class="important-box">
+      <div class="imp-title">⭐ مهم جداً - حفظ أجزاء الإطار</div>
+    </div>
+    <div class="frame-diagram">
+      <div class="frame-cell fcs-cell"><span class="frame-label">تفحص الأخطاء</span>FCS</div>
+      <div class="frame-cell body-cell"><span class="frame-label">جسم الرسالة</span>صورة، نص، فيديو</div>
+      <div class="frame-cell src-cell"><span class="frame-label">عنوان المصدر</span>aa</div>
+      <div class="frame-cell dst-cell"><span class="frame-label">عنوان الهدف</span>bb</div>
+    </div>
+    <table class="styled-table">
+      <thead><tr><th>الحقل</th><th>الوظيفة</th></tr></thead>
+      <tbody>
+        <tr><td><strong>عنوان الهدف</strong></td><td>عنوان MAC الجهاز المُستقبِل (الهدف)</td></tr>
+        <tr><td><strong>عنوان المصدر</strong></td><td>عنوان MAC الجهاز المُرسِل (المصدر)</td></tr>
+        <tr><td><strong>جسم الرسالة</strong></td><td>البيانات المرسلة (صورة، نص، فيديو)</td></tr>
+        <tr><td><strong>FCS (Frame Check Sequence)</strong></td><td>للتاكد من صلاحية الإطار من أي تغيير خوفا من أي تغيير حدث للإطار في الطريق بسبب التشويش - إذا كانت النتيجة غير صالح يقوم محول الشبكة بالتخلص منه</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- كيف يعمل المحول -->
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-orange">⚙️</div>كيف يعمل محول الشبكة (Switch)؟</div>
+    <div class="important-box">
+      <div class="imp-title">⭐⭐ أهم سؤال متوقع في الامتحان</div>
+    </div>
+    <ol class="steps">
+      <li>يقوم الجهاز المصدر ببناء <strong>الإطار</strong> كما هو موضح للشكل وإرساله للمحول</li>
+      <li>تقوم محولات الشبكة بتحويل الرسالة للجهاز الهدف عبر المنفذ المناسب بناءً على الحقل الذي يحتوي على عنوان الـMAC الهدف الموجود في <strong>رأس الرسالة (الإطار)</strong></li>
+      <li>يوجد داخل كل محول <strong>جدول يربط عناوين MAC بأرقام المنافذ المتصلة بها</strong></li>
+      <li>يستخدم المحول العنوان الموجود في حقل عنوان <strong>MAC المصدر</strong> الموجود في رأس الرسالة (الإطار) للتعرف على مواقع الأجهزة في الشبكة</li>
+      <li>عندما يستقبل المحول أول رسالة من جهاز الحاسوب يتعرف مباشرة على عنوان الـMAC الخاص به ويضيفه داخل جدول العناوين مقترناً مع رقم المنفذ الذي أتت منه الرسالة</li>
+      <li>يستخدم المحول قيمة <strong>FCS (Frame Check Sequence)</strong> الموجودة في حقل تفحص الأخطاء الموجود في ذيل الرسالة للتحقق من صلاحية الإطار</li>
+    </ol>
+    <div class="note-box">
+      <span class="note-icon">📊</span>
+      <div class="note-text"><strong>مثال على MAC Address Table:</strong> E0: 0260.8c01.1111 | E1: 0260.8c01.3333 | E2: 0260.8c01.2222 | E3: 0260.8c01.4444</div>
+    </div>
+  </div>
+
+  <!-- أسئلة درس 1 مع الإجابات -->
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-pink">❓</div>أسئلة الدرس الأول + الإجابات النموذجية (ص102)</div>
+
+    <div class="exam-q">
+      <span class="q-num">1</span>
+      <span class="q-text">كم عدد الخانات الثنائية التي يتكون منها عنوان MAC؟ وكيف يتم تمثيله بأنظمة التشغيل؟ ادعم إجابتك بمثال.</span>
+      <div class="answer-box">
+        <div class="answer-label">✅ الإجابة:</div>
+        يتكون عنوان MAC من <strong>48 خانة ثنائية (48 بت)</strong>.<br>
+        يتم تمثيله في أنظمة التشغيل باستخدام <strong>النظام السداسي عشري (Hexadecimal)</strong>، حيث كل 4 بتات تمثَّل برقم سداسي عشري واحد، فيصبح المجموع 12 رقماً سداسياً عشرياً.<br>
+        <strong>مثال على صيغ تمثيله:</strong>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+          <div class="mac-format">8C-DC-D4-43-37-EF</div>
+          <div class="mac-format">8C:DC:D4:43:37:EF</div>
+          <div class="mac-format">8CDCD4.4337EF</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <span class="q-num">2</span>
+      <span class="q-text">لماذا يتم تصنيف عنوان MAC كعنوان فيزيائي؟</span>
+      <div class="answer-box">
+        <div class="answer-label">✅ الإجابة:</div>
+        يُصنَّف عنوان MAC كعنوان <strong>فيزيائي</strong> لأنه:<br>
+        <ul class="bullet-list" style="margin-top:6px">
+          <li>يُنشئه <strong>المصنّع</strong> بشكل فيزيائي (مادي) مباشرةً على بطاقة الشبكة (NIC) أثناء التصنيع</li>
+          <li>يكون مرتبطاً بالجهاز العتادي نفسه (البطاقة الشبكية) لا بالبرنامج</li>
+          <li>يبقى <strong>ثابتاً لا يتغير</strong> مهما انتقل الجهاز من شبكة إلى أخرى ما دام يستخدم نفس البطاقة</li>
+          <li>على عكس عنوان IP (المنطقي) الذي قد يتغير حسب الشبكة</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <span class="q-num">3</span>
+      <span class="q-text">ما وظيفة بطاقة واجهة الشبكة (NIC) الموجودة في جهاز الحاسوب؟</span>
+      <div class="answer-box">
+        <div class="answer-label">✅ الإجابة:</div>
+        وظيفة بطاقة واجهة الشبكة:
+        <ul class="bullet-list" style="margin-top:6px">
+          <li><strong>ربط</strong> جهاز الحاسوب بوسيط الشبكة (سلكياً أو لاسلكياً)</li>
+          <li><strong>التحكم في الإرسال:</strong> لا تقوم بإرسال أي بيانات إلا بعد التأكد من <strong>خلو الوسيط من الإشارات</strong> لتجنب التصادم</li>
+          <li>تمتلك عنوان MAC فريداً يُستخدم لتعريفها داخل الشبكة المحلية</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <span class="q-num">4</span>
+      <span class="q-text">ماذا يستفيد المحول Switch من حقل FCS الموجود في ذيل الإطار؟</span>
+      <div class="answer-box">
+        <div class="answer-label">✅ الإجابة:</div>
+        يستخدم المحول <strong>Switch</strong> حقل <strong>FCS (Frame Check Sequence)</strong> للتحقق من <strong>صلاحية الإطار</strong>:<br>
+        <ul class="bullet-list" style="margin-top:6px">
+          <li>يتحقق من أن الإطار لم يتعرض لأي تغيير أو تشويش أثناء انتقاله عبر الشبكة</li>
+          <li>إذا كانت نتيجة الفحص <strong>صالحة</strong> → يُمرِّر الإطار للمنفذ الصحيح</li>
+          <li>إذا كانت نتيجة الفحص <strong>غير صالحة</strong> (وجود تشويش) → يقوم المحول بالتخلص من الإطار تماماً</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <span class="q-num">5</span>
+      <span class="q-text">كيف يتخذ المحول Switch القرار المناسب لتحويل الرسالة للمنفذ الصحيح؟</span>
+      <div class="answer-box">
+        <div class="answer-label">✅ الإجابة:</div>
+        يتخذ المحول قراره بالخطوات التالية:
+        <ol class="steps" style="margin-top:8px">
+          <li>يقرأ <strong>عنوان MAC الهدف</strong> الموجود في رأس الإطار (Frame Header)</li>
+          <li>يبحث عن هذا العنوان في <strong>جدول عناوين MAC</strong> الداخلي</li>
+          <li>إذا وجد العنوان في الجدول → يُحوِّل الإطار للمنفذ المقترن بذلك العنوان <strong>فقط</strong></li>
+          <li>إذا لم يجد العنوان → يُرسِل الإطار على <strong>جميع المنافذ</strong> ما عدا المنفذ الذي جاء منه</li>
+          <li>يتحقق من FCS للتأكد من سلامة الإطار قبل إرساله</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="exam-q">
+      <span class="q-num">6</span>
+      <span class="q-text">كيف يقوم المحول Switch بتعبئة جدول عناوين MAC؟</span>
+      <div class="answer-box">
+        <div class="answer-label">✅ الإجابة:</div>
+        يُعبِّئ المحول الجدول تلقائياً بالطريقة التالية:
+        <ol class="steps" style="margin-top:8px">
+          <li>عند استقبال أي إطار، يقرأ المحول <strong>عنوان MAC المصدر</strong> الموجود في رأس الإطار</li>
+          <li>يُضيف هذا العنوان في الجدول مقترناً بـ<strong>رقم المنفذ</strong> الذي وصلت منه الرسالة</li>
+          <li>تتكرر هذه العملية مع كل جهاز يُرسِل بيانات لأول مرة</li>
+          <li>بمرور الوقت يكتمل الجدول بعناوين MAC جميع الأجهزة المتصلة</li>
+        </ol>
+        <div style="margin-top:10px; background:rgba(0,180,216,0.1); border-radius:8px; padding:10px; font-size:0.82rem; direction:ltr; text-align:left">
+          <strong>مثال MAC Address Table:</strong><br>
+          E0 ← 0260.8c01.1111 (الجهاز A)<br>
+          E1 ← 0260.8c01.3333 (الجهاز B)<br>
+          E2 ← 0260.8c01.2222 (الجهاز C)<br>
+          E3 ← 0260.8c01.4444 (الجهاز D)
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- الطبقة الثالثة -->
+  <div class="sec-title">🌍 الدرس الثاني: الطبقة الثالثة - طبقة الشبكة (ص103-105)</div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-blue">🌐</div>مقدمة الطبقة الثالثة</div>
+    <div class="def-box">
+      <div class="def-term">طبقة الشبكة (Network Layer)</div>
+      <div class="def-text">الطبقة الثالثة في نموذج OSI، تقوم بتوجيه الرسالة (الحزمة) من المصدر إلى الهدف عبر الموجهات Routers. تسمى الرسالة في هذه الطبقة <strong>حزمة (Packet)</strong>.</div>
+    </div>
+    <ul class="bullet-list">
+      <li>تعرفنا في الطبقة الثانية على العنونة الفيزيائية، كذلك تحتاج هذه البيانات إلى نظام عنونة يعمل على التنقل <strong>بين الشبكات</strong></li>
+      <li>هذا الدور تقوم به الطبقة الثالثة</li>
+      <li>كما هو معروف في أي نظام اتصالات يجب وجود عنوان فريد لكل جهاز على شبكة الاتصال - مثال على ذلك: عنوان صندوق البريد، رقم الهاتف</li>
+      <li>في شبكة الحاسوب: <strong>العنونة المنطقية = عنوان IP</strong></li>
+      <li>من المهام الأخرى لهذه الطبقة: توجيه الرسالة (الحزمة) من المصدر للهدف عبر <strong>الموجهات Routers</strong></li>
+      <li>يقوم الموجه بتوجيه الرسالة عبر أقصر الطرق اعتماداً على عنوان IP الهدف الموجود في <strong>رأس الحزمة</strong></li>
+    </ul>
+  </div>
+
+  <!-- عنوان IP -->
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-pink">📍</div>عنوان IP: Internet Protocol</div>
+    <div class="important-box">
+      <div class="imp-title">⭐⭐ الأهم في الدرس الثاني</div>
+    </div>
+    <div class="def-box">
+      <div class="def-term">عنوان IPv4</div>
+      <div class="def-text">يتكون من 32 بت يُقسم إلى 4 خانات، في كل خانة 8 بت. يتم تمثيله بالنظام العشري، 4 خانات عشرية. كل خانة 8 بت - عند استخدام النظام العشري فإن احتمالات الرقم العشري تنحصر بين (0) الذي يمثل (0000 0000) ثنائي و(255) عشري والذي يمثل (1111 1111) ثنائي.</div>
+    </div>
+
+    <div class="ip-grid">
+      <div class="ip-cell"><div class="val">192</div><div class="bits">8 bits, 1 byte</div></div>
+      <div class="ip-cell"><div class="val">168</div><div class="bits">8 bits, 1 byte</div></div>
+      <div class="ip-cell"><div class="val">15</div><div class="bits">8 bits, 1 byte</div></div>
+      <div class="ip-cell"><div class="val">60</div><div class="bits">8 bits, 1 byte</div></div>
+    </div>
+    <p style="text-align:center; color:var(--text-dim); font-size:0.85rem;">مثال: 192.168.15.60 = 11000000.10101000.00001111.00111100</p>
+
+    <table class="styled-table" style="margin-top:14px">
+      <thead><tr><th>الخاصية</th><th>القيمة</th></tr></thead>
+      <tbody>
+        <tr><td>حجم العنوان</td><td><strong>32 بت</strong></td></tr>
+        <tr><td>عدد الخانات</td><td><strong>4 خانات</strong> (كل خانة 8 بت)</td></tr>
+        <tr><td>نظام التمثيل</td><td><strong>العشري</strong> (مفصولة بنقاط)</td></tr>
+        <tr><td>مدى كل خانة</td><td>من 0 إلى 255</td></tr>
+        <tr><td>عدد العناوين الممكنة</td><td><strong>2³² = 4,294,967,296</strong> (≈ 4.3 مليار)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- تقسيم عنوان IP -->
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-green">✂️</div>تقسيم عنوان IP</div>
+    <div class="important-box">
+      <div class="imp-title">⭐ ينقسم عنوان IP إلى قسمين</div>
+    </div>
+    <div class="compare-grid two-col">
+      <div class="compare-item blue-item">
+        <div class="compare-title" style="color:var(--accent4)">🌐 عنوان الشبكة (Network)</div>
+        <p>القسم الذي يمثل عنوان الشبكة الموجود فيها الجهاز</p>
+        <p style="font-size:0.85rem; color:var(--text-dim)">جميع الأجهزة داخل نفس الشبكة تتشابه في هذا الجزء</p>
+      </div>
+      <div class="compare-item green-item">
+        <div class="compare-title" style="color:var(--accent5)">💻 عنوان الجهاز (Host)</div>
+        <p>القسم الآخر يمثل عنوان الجهاز داخل الشبكة</p>
+        <p style="font-size:0.85rem; color:var(--text-dim)">تختلف الأجهزة في هذا الجزء داخل نفس الشبكة</p>
+      </div>
+    </div>
+
+    <div class="note-box" style="margin-top:14px">
+      <span class="note-icon">💡</span>
+      <div class="note-text"><strong>مثال (1):</strong> IP: 192.168.15.60 → <span style="color:var(--accent4)">عنوان الشبكة: 192.168.15</span> | <span style="color:var(--accent5)">عنوان الجهاز: 60</span></div>
+    </div>
+
+    <div class="def-box" style="margin-top:14px">
+      <div class="def-term">قناع الشبكة (Subnet Mask)</div>
+      <div class="def-text">يستخدم للتمييز بين الجزء الخاص بعنوان الجهاز والجزء الخاص بعنوان الشبكة. مكون من 4 خانات تماماً كعنوان IPv4. <strong>بنية قناع الشبكة:</strong> في العادة يتم استخدام الأرقام 255 في قناع الشبكة لتحديد الجزء الخاص بعنوان الشبكة والأرقام 0 لتحديد الجزء الخاص بعنوان الجهاز.</div>
+    </div>
+  </div>
+
+  <!-- أمثلة Subnet Mask -->
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-orange">📐</div>أمثلة تفصيلية على قناع الشبكة (Subnet Mask)</div>
+
+    <div class="compare-item blue-item" style="margin-bottom:14px">
+      <div class="compare-title">مثال (2):</div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; font-size:0.85rem;">
+        <div>
+          <strong>مثال أ:</strong><br>
+          عنوان IP: 1.20.168.192<br>
+          قناع شبكة: 0:255.255.255<br>
+          حيث إن (192.168) هو عنوان الشبكة<br>
+          و(1.20) هو عنوان الجهاز داخل الشبكة
+        </div>
+        <div>
+          <strong>مثال ب:</strong><br>
+          عنوان IP: 1.20.168.192<br>
+          قناع شبكة: 255.255.0<br>
+          حيث إن (192.168.20) هو عنوان الشبكة<br>
+          و(1) هو عنوان الجهاز داخل الشبكة
+        </div>
+      </div>
+      <div style="margin-top:10px; text-align:center; background:rgba(0,180,216,0.1); padding:10px; border-radius:8px; font-size:0.85rem;">
+        <strong>مثال ج:</strong><br>
+        عنوان IP: 1.20.168.192 | قناع شبكة: 0.0.0.255<br>
+        حيث إن (192) هو عنوان الشبكة | و(168.20.1) هو عنوان الجهاز داخل الشبكة
+      </div>
+    </div>
+
+    <div class="compare-item orange-item" style="margin-bottom:14px">
+      <div class="compare-title">مثال (3): حساب عدد العناوين</div>
+      <ul class="bullet-list">
+        <li>قناع شبكة <strong>255.255.255.0</strong>: عدد خانات الجزء الخاص بالشبكة = 3 خانات (24 بت)، وعدد خانات الجزء الخاص بالأجهزة = خانة واحدة (8 بت) → عدد العناوين = <strong>2⁸ = 256</strong></li>
+        <li>قناع شبكة <strong>255.255.0.0</strong>: عدد خانات الجزء الخاص بالشبكة = خانتين (16 بت)، وعدد خانات الأجهزة = خانتين (16 بت) → عدد العناوين = <strong>2¹⁶</strong></li>
+      </ul>
+    </div>
+
+    <div class="note-box">
+      <span class="note-icon">❓</span>
+      <div class="note-text"><strong>سؤال الكتاب:</strong> ما الذي يحدد عدد خانات عنوان الشبكة وعدد خانات عنوان الجهاز في IP؟<br><strong>الجواب:</strong> قناع الشبكة (Subnet Mask)</div>
+    </div>
+  </div>
+
+  <!-- مقارنة MAC vs IP -->
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-orange">⚖️</div>مقارنة بين عنوان MAC وعنوان IP</div>
+    <table class="styled-table">
+      <thead><tr><th>وجه المقارنة</th><th>عنوان MAC</th><th>عنوان IP</th></tr></thead>
+      <tbody>
+        <tr><td>نوع العنوان</td><td>فيزيائي</td><td>منطقي</td></tr>
+        <tr><td>الحجم</td><td>48 بت</td><td>32 بت (IPv4)</td></tr>
+        <tr><td>نظام التمثيل</td><td>سداسي عشري</td><td>عشري</td></tr>
+        <tr><td>عدد الخانات التمثيلية</td><td>12 رقم سداسي</td><td>4 خانات عشرية</td></tr>
+        <tr><td>مصدر العنوان</td><td>المصنع</td><td>نظام التشغيل / المدير</td></tr>
+        <tr><td>نطاق الاستخدام</td><td>داخل الشبكة المحلية</td><td>بين الشبكات (الإنترنت)</td></tr>
+        <tr><td>الجهاز المستخدم</td><td>بطاقة NIC & Switch</td><td>Router</td></tr>
+        <tr><td>بنية الرسالة</td><td>إطار (Frame)</td><td>حزمة (Packet)</td></tr>
+        <tr><td>الطبقة</td><td>الطبقة 2</td><td>الطبقة 3</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+<!-- ========= END SECTION 2 ========= -->
+
+<!-- ========= QUICK REVIEW ========= -->
+<div class="section" id="quickreview">
+  <div class="unit-header" style="background:linear-gradient(135deg,#0a2a1a,#0d4a2a); border-right:5px solid var(--accent5);">
+    <h2>⚡ ورقة المراجعة السريعة</h2>
+    <p style="color:rgba(255,255,255,0.7)">أهم النقاط مرتبة للحفظ السريع</p>
+  </div>
+
+  <div class="review-grid">
+    <div class="review-card rc-pink">
+      <div class="review-card-title" style="color:var(--accent2)">📱 App Inventor - نقاط الحفظ</div>
+      <ul class="bullet-list">
+        <li>واجهتان: <strong>Designer</strong> (تصميم) + <strong>Blocks</strong> (برمجة)</li>
+        <li>لا يحتاج كتابة أكواد</li>
+        <li>لأجهزة <strong>الأندرويد فقط</strong></li>
+        <li>يشابه Scratch لكن للمحمول</li>
+        <li>طورته MIT بعد جوجل</li>
+        <li>Canvas = لوحة رسم</li>
+        <li>ImageSprite = صورة متحركة</li>
+        <li>Clock.TimerInterval = 1000 ميلي ثانية</li>
+      </ul>
+    </div>
+    <div class="review-card rc-blue">
+      <div class="review-card-title" style="color:var(--accent4)">🏷️ عنوان MAC - نقاط الحفظ</div>
+      <ul class="bullet-list">
+        <li>فيزيائي، ينشئه المصنّع</li>
+        <li><strong>48 بت</strong></li>
+        <li>12 رقم سداسي عشري</li>
+        <li>فريد في العالم كله</li>
+        <li>يُعرف بـ: 8C:DC:D4:43:37:EF</li>
+        <li>2⁴⁸ = عدد العناوين الممكنة</li>
+        <li>Windows: ipconfig /all</li>
+        <li>Android: Settings > About > Status</li>
+        <li>تغييره = جهاز مقلد</li>
+      </ul>
+    </div>
+    <div class="review-card rc-green">
+      <div class="review-card-title" style="color:var(--accent5)">🔀 LAN Switch - نقاط الحفظ</div>
+      <ul class="bullet-list">
+        <li>جهاز ربط شبكي نجمي</li>
+        <li>طبقة ربط البيانات (2)</li>
+        <li>يحتوي MAC Address Table</li>
+        <li>الإطار = Frame (الرسالة هنا)</li>
+        <li>FCS = تفحص الأخطاء</li>
+        <li>يقرر المنفذ الصحيح حسب MAC الهدف</li>
+        <li>يضيف عنوان MAC المصدر للجدول</li>
+      </ul>
+    </div>
+    <div class="review-card rc-orange">
+      <div class="review-card-title" style="color:var(--accent3)">📍 عنوان IP - نقاط الحفظ</div>
+      <ul class="bullet-list">
+        <li>منطقي، الطبقة 3</li>
+        <li><strong>32 بت</strong> = 4 خانات × 8 بت</li>
+        <li>كل خانة: 0 إلى 255</li>
+        <li>2³² ≈ 4.3 مليار عنوان</li>
+        <li>قسمان: عنوان الشبكة + عنوان الجهاز</li>
+        <li>Subnet Mask = قناع الشبكة</li>
+        <li>255 = جزء الشبكة | 0 = جزء الجهاز</li>
+        <li>جهاز التوجيه = Router</li>
+        <li>الرسالة هنا = Packet (حزمة)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-title">🚨 أهم النقاط المتوقعة في الامتحان</div>
+  <div class="night-grid">
+    <div class="night-item"><div class="night-num">1</div><div>الفرق بين واجهة Designer وBlocks في App Inventor</div></div>
+    <div class="night-item"><div class="night-num">2</div><div>الطرق الثلاث لمعاينة التطبيق (WiFi، USB، Emulator)</div></div>
+    <div class="night-item"><div class="night-num">3</div><div>الفرق بين ملف .apk وملف .aia</div></div>
+    <div class="night-item"><div class="night-num">4</div><div>تعريف عنوان MAC وخصائصه (48 بت، سداسي عشري، فريد، فيزيائي)</div></div>
+    <div class="night-item"><div class="night-num">5</div><div>أجزاء الإطار الأربعة (FCS، جسم الرسالة، عنوان المصدر، عنوان الهدف)</div></div>
+    <div class="night-item"><div class="night-num">6</div><div>كيف يقرر المحول Switch تحويل الرسالة للمنفذ الصحيح</div></div>
+    <div class="night-item"><div class="night-num">7</div><div>وظيفة حقل FCS في ذيل الإطار</div></div>
+    <div class="night-item"><div class="night-num">8</div><div>تعريف عنوان IP وأجزاؤه (32 بت، 4 خانات، نظام عشري)</div></div>
+    <div class="night-item"><div class="night-num">9</div><div>ما هو Subnet Mask وكيف يعمل مع أمثلة</div></div>
+    <div class="night-item"><div class="night-num">10</div><div>الفرق بين عنوان MAC وعنوان IP (جدول مقارنة)</div></div>
+    <div class="night-item"><div class="night-num">11</div><div>Android = نظام مفتوح المصدر | iOS = نظام أبل المغلق</div></div>
+    <div class="night-item"><div class="night-num">12</div><div>وظيفة أداة Clock ومعنى TimerInterval = 1000</div></div>
+  </div>
+
+  <div class="sec-title">⚠️ الأخطاء الشائعة</div>
+  <div style="display:grid; gap:10px; margin-top:14px;">
+    <div class="warn-box">❌ <strong>خطأ شائع:</strong> الخلط بين MAC (فيزيائي/48 بت) وIP (منطقي/32 بت) → الحل: MAC = بطاقة، IP = موقع</div>
+    <div class="warn-box">❌ <strong>خطأ شائع:</strong> الاعتقاد أن MAC يتغير مع تغيير الشبكة → <strong>لا يتغير</strong> MAC مهما تغيرت الشبكة</div>
+    <div class="warn-box">❌ <strong>خطأ شائع:</strong> الخلط بين ملف .apk وملف .aia → .apk للتثبيت، .aia للتعديل في App Inventor</div>
+    <div class="warn-box">❌ <strong>خطأ شائع:</strong> نسيان أن Frame Check Sequence (FCS) موجود في <strong>ذيل</strong> الإطار وليس الرأس</div>
+    <div class="warn-box">❌ <strong>خطأ شائع:</strong> الاعتقاد أن 255 في Subnet Mask = جزء الجهاز → العكس صحيح: 255 = جزء الشبكة</div>
+    <div class="warn-box">❌ <strong>خطأ شائع:</strong> App Inventor يعمل على iPhone → <strong>خطأ</strong>، يعمل على الأندرويد فقط</div>
+  </div>
+</div>
+
+<!-- ========= EXAM ========= -->
+<div class="section" id="exam">
+  <div class="unit-header" style="background:linear-gradient(135deg,#1a0a2e,#3d0f60); border-right:5px solid var(--accent2);">
+    <h2>📝 الامتحان التدريبي الشامل</h2>
+    <p style="color:rgba(255,255,255,0.7)">يغطي جميع أفكار الصفحات 39-51 و 93-105</p>
+  </div>
+
+  <!-- القسم الأول: اختيار من متعدد -->
+  <div class="exam-type">🔵 القسم الأول: اختيار من متعدد (14 علامة)</div>
+
+  <div class="exam-q">
+    <span class="q-num">1</span><span class="q-text">برنامج App Inventor مناسب لتطوير تطبيقات لأجهزة:</span>
+    <ul class="q-options">
+      <li>أ- iPhone (iOS)</li>
+      <li class="correct">ب- Android ✓</li>
+      <li>ج- Windows Phone</li>
+      <li>د- جميع الأنظمة</li>
+    </ul>
+    <div class="answer-box"><div class="answer-label">السبب:</div>App Inventor طُوِّر خصيصاً لأجهزة الأندرويد</div>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">2</span><span class="q-text">واجهة التصميم Designer في App Inventor تُستخدم لـ:</span>
+    <ul class="q-options">
+      <li class="correct">أ- بناء الشكل العام للتطبيق ✓</li>
+      <li>ب- كتابة الكود البرمجي</li>
+      <li>ج- نشر التطبيق على المتجر</li>
+      <li>د- معاينة التطبيق</li>
+    </ul>
+    <div class="answer-box"><div class="answer-label">السبب:</div>Designer = تصميم الواجهة، Blocks = البرمجة</div>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">3</span><span class="q-text">قيمة TimerInterval = 1000 في أداة Clock تعني:</span>
+    <ul class="q-options">
+      <li>أ- 1000 ثانية</li>
+      <li class="correct">ب- 1000 ميلي ثانية = ثانية واحدة ✓</li>
+      <li>ج- 1000 دقيقة</li>
+      <li>د- 10 ثوانٍ</li>
+    </ul>
+    <div class="answer-box"><div class="answer-label">السبب:</div>TimerInterval يُقاس بالميلي ثانية، 1000ms = 1 ثانية</div>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">4</span><span class="q-text">ملف .aia في App Inventor هو:</span>
+    <ul class="q-options">
+      <li>أ- ملف التطبيق الجاهز للتثبيت</li>
+      <li class="correct">ب- ملف المشروع القابل للتعديل ✓</li>
+      <li>ج- ملف الصور</li>
+      <li>د- ملف نصي</li>
+    </ul>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">5</span><span class="q-text">لإيقاف حركة الصور عند لمس الشاشة في نشاط الشاشة الافتتاحية، نستخدم:</span>
+    <ul class="q-options">
+      <li>أ- Canvas.TouchDown</li>
+      <li class="correct">ب- Canvas.TouchUp ✓</li>
+      <li>ج- Screen.Initialize</li>
+      <li>د- Clock.Timer</li>
+    </ul>
+    <div class="answer-box"><div class="answer-label">السبب:</div>عند رفع الإصبع عن الشاشة (TouchUp) يتم ضبط Clock1.TimerEnabled = false لوقف الحركة</div>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">6</span><span class="q-text">عنوان MAC يتكون من:</span>
+    <ul class="q-options">
+      <li>أ- 32 بت</li>
+      <li class="correct">ب- 48 بت ✓</li>
+      <li>ج- 16 بت</li>
+      <li>د- 64 بت</li>
+    </ul>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">7</span><span class="q-text">عنوان MAC يُمثَّل بنظام:</span>
+    <ul class="q-options">
+      <li>أ- العشري</li>
+      <li>ب- الثنائي</li>
+      <li class="correct">ج- السداسي عشري ✓</li>
+      <li>د- الثماني</li>
+    </ul>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">8</span><span class="q-text">تغيير عنوان MAC للجهاز دليل على:</span>
+    <ul class="q-options">
+      <li>أ- تحديث البرنامج</li>
+      <li class="correct">ب- الجهاز مقلد وليس أصلياً ✓</li>
+      <li>ج- الجهاز متقدم</li>
+      <li>د- توصيل شبكة جديدة</li>
+    </ul>
+    <div class="answer-box"><div class="answer-label">السبب:</div>من ملاحظة ص99: يعدّ تغيير عنوان MAC دليلاً على أن الجهاز مقلد وليس أصلياً</div>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">9</span><span class="q-text">بنية الرسالة في طبقة ربط البيانات تُسمى:</span>
+    <ul class="q-options">
+      <li>أ- حزمة (Packet)</li>
+      <li class="correct">ب- إطار (Frame) ✓</li>
+      <li>ج- بايت</li>
+      <li>د- بت</li>
+    </ul>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">10</span><span class="q-text">حقل FCS في ذيل الإطار يُستخدم لـ:</span>
+    <ul class="q-options">
+      <li>أ- معرفة عنوان المصدر</li>
+      <li>ب- نقل البيانات</li>
+      <li class="correct">ج- التحقق من صلاحية الإطار من أي تغيير ✓</li>
+      <li>د- تحديد المنفذ</li>
+    </ul>
+    <div class="answer-box"><div class="answer-label">السبب:</div>FCS = Frame Check Sequence - يتحقق من أي تشويش أصاب الإطار في الطريق</div>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">11</span><span class="q-text">عنوان IPv4 يتكون من:</span>
+    <ul class="q-options">
+      <li>أ- 48 بت</li>
+      <li class="correct">ب- 32 بت ✓</li>
+      <li>ج- 16 بت</li>
+      <li>د- 8 بت</li>
+    </ul>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">12</span><span class="q-text">عنوان IP: 192.168.15.60 مع Subnet Mask: 255.255.255.0 → عنوان الشبكة هو:</span>
+    <ul class="q-options">
+      <li class="correct">أ- 192.168.15 ✓</li>
+      <li>ب- 60</li>
+      <li>ج- 192.168</li>
+      <li>د- 15.60</li>
+    </ul>
+    <div class="answer-box"><div class="answer-label">السبب:</div>255 في Subnet Mask = جزء الشبكة. الخانات الثلاث الأولى = 192.168.15 هي عنوان الشبكة، والخانة الأخيرة 60 = عنوان الجهاز</div>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">13</span><span class="q-text">الجهاز المسؤول عن توجيه الحزم بين الشبكات في الطبقة الثالثة هو:</span>
+    <ul class="q-options">
+      <li>أ- Switch</li>
+      <li>ب- NIC</li>
+      <li class="correct">ج- Router (الموجه) ✓</li>
+      <li>د- Hub</li>
+    </ul>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">14</span><span class="q-text">قناع الشبكة 255.255.0.0 يعني أن عدد خانات الجهاز هو:</span>
+    <ul class="q-options">
+      <li>أ- 1 خانة</li>
+      <li class="correct">ب- 2 خانة ✓</li>
+      <li>ج- 3 خانات</li>
+      <li>د- 4 خانات</li>
+    </ul>
+    <div class="answer-box"><div class="answer-label">السبب:</div>255.255.0.0 → خانتان بالصفر = خانتا الجهاز (16 بت)</div>
+  </div>
+
+  <!-- القسم الثاني: صح أو خطأ -->
+  <div class="exam-type">🟡 القسم الثاني: صح أو خطأ (8 علامات)</div>
+
+  <div class="exam-q">
+    <span class="q-num">1</span><span class="q-text">App Inventor يعتمد على كتابة الكود البرمجي يدوياً.</span>
+    <div class="answer-box"><div class="answer-label">❌ خطأ</div>يعتمد على سحب وإفلات اللبنات (Blocks) دون كتابة كود</div>
+  </div>
+  <div class="exam-q">
+    <span class="q-num">2</span><span class="q-text">ملف .apk هو ملف التطبيق الجاهز للتثبيت على الأندرويد.</span>
+    <div class="answer-box"><div class="answer-label">✅ صح</div></div>
+  </div>
+  <div class="exam-q">
+    <span class="q-num">3</span><span class="q-text">عنوان MAC يتغير عند الاتصال بشبكة مختلفة.</span>
+    <div class="answer-box"><div class="answer-label">❌ خطأ</div>عنوان MAC ثابت في البطاقة ولا يتغير بتغير الشبكة</div>
+  </div>
+  <div class="exam-q">
+    <span class="q-num">4</span><span class="q-text">يوجد داخل كل Switch جدول يربط عناوين MAC بأرقام المنافذ.</span>
+    <div class="answer-box"><div class="answer-label">✅ صح</div></div>
+  </div>
+  <div class="exam-q">
+    <span class="q-num">5</span><span class="q-text">عنوان IP يتكون من 48 بت.</span>
+    <div class="answer-box"><div class="answer-label">❌ خطأ</div>عنوان IP (IPv4) = 32 بت، أما 48 بت فهو عنوان MAC</div>
+  </div>
+  <div class="exam-q">
+    <span class="q-num">6</span><span class="q-text">الرسالة في طبقة الشبكة تسمى حزمة (Packet).</span>
+    <div class="answer-box"><div class="answer-label">✅ صح</div></div>
+  </div>
+  <div class="exam-q">
+    <span class="q-num">7</span><span class="q-text">يمكن استخدام App Inventor بدون إنترنت بعد تنصيبه على الحاسوب.</span>
+    <div class="answer-box"><div class="answer-label">✅ صح</div></div>
+  </div>
+  <div class="exam-q">
+    <span class="q-num">8</span><span class="q-text">قيمة 255 في Subnet Mask تمثل جزء عنوان الجهاز.</span>
+    <div class="answer-box"><div class="answer-label">❌ خطأ</div>255 = جزء الشبكة، و 0 = جزء الجهاز</div>
+  </div>
+
+  <!-- القسم الثالث: أكمل الفراغ -->
+  <div class="exam-type">🟣 القسم الثالث: أكمل الفراغ (8 علامات)</div>
+  <div class="card">
+    <ol class="steps">
+      <li>يحتوي برنامج App Inventor على واجهتين هما __________ و __________<br><div class="answer-box" style="margin-top:6px"><div class="answer-label">الإجابة:</div>Designer / Blocks</div></li>
+      <li>ملف المشروع القابل للتعديل في App Inventor امتداده __________، وملف التطبيق الجاهز للتثبيت امتداده __________<br><div class="answer-box" style="margin-top:6px"><div class="answer-label">الإجابة:</div>.aia / .apk</div></li>
+      <li>عنوان MAC يتكون من __________ بت ويُمثَّل بالنظام __________<br><div class="answer-box" style="margin-top:6px"><div class="answer-label">الإجابة:</div>48 / السداسي عشري</div></li>
+      <li>بنية الرسالة في طبقة ربط البيانات تسمى __________ وفي طبقة الشبكة تسمى __________<br><div class="answer-box" style="margin-top:6px"><div class="answer-label">الإجابة:</div>إطار (Frame) / حزمة (Packet)</div></li>
+      <li>الجهاز المسؤول عن ربط الأجهزة في الشبكة المحلية بشكل نجمي هو __________<br><div class="answer-box" style="margin-top:6px"><div class="answer-label">الإجابة:</div>LAN Switch (محول الشبكة)</div></li>
+      <li>حقل __________ في ذيل الإطار يُستخدم للتحقق من سلامة الإطار من التشويش<br><div class="answer-box" style="margin-top:6px"><div class="answer-label">الإجابة:</div>FCS (Frame Check Sequence)</div></li>
+      <li>عنوان IPv4 يتكون من __________ بت مقسمة على __________ خانات<br><div class="answer-box" style="margin-top:6px"><div class="answer-label">الإجابة:</div>32 / 4</div></li>
+      <li>يُستخدم __________ للتمييز بين جزء عنوان الشبكة وجزء عنوان الجهاز في عنوان IP<br><div class="answer-box" style="margin-top:6px"><div class="answer-label">الإجابة:</div>قناع الشبكة (Subnet Mask)</div></li>
+    </ol>
+  </div>
+
+  <!-- القسم الرابع: علّل -->
+  <div class="exam-type">🔴 القسم الرابع: علّل (8 علامات)</div>
+  <div class="card">
+    <div class="exam-q">
+      <span class="q-num">1</span><span class="q-text">علّل: لماذا يُعدّ تغيير عنوان MAC دليلاً على أن الجهاز مقلد؟</span>
+      <div class="answer-box"><div class="answer-label">الإجابة:</div>لأن عنوان MAC يُنشئه المصنّع بشكل فيزيائي على بطاقة الشبكة ويكون فريداً لكل بطاقة في العالم ولا يتغير. فإذا تغير هذا العنوان فهذا يعني أنه تم التلاعب به وبالتالي الجهاز مقلد وليس أصلياً.</div>
+    </div>
+    <div class="exam-q">
+      <span class="q-num">2</span><span class="q-text">علّل: لماذا تحتاج الطبقة الثانية إلى نظام عنونة؟</span>
+      <div class="answer-box"><div class="answer-label">الإجابة:</div>لأن هناك عدة أجهزة قد تتشارك في استخدام نفس الوسيط لنقل البيانات، وبدون عنونة لن يعرف كل جهاز ما إذا كان الإطار الوارد موجهاً إليه أم لجهاز آخر. لذا تأتي طبقة ربط البيانات لتنظيم عملية الإرسال وضمان وصول البيانات للجهاز الصحيح.</div>
+    </div>
+    <div class="exam-q">
+      <span class="q-num">3</span><span class="q-text">علّل: لماذا يُفضَّل تنصيب App Inventor محلياً بدلاً من الاستخدام المباشر عبر الإنترنت؟</span>
+      <div class="answer-box"><div class="answer-label">الإجابة:</div>لأن الاستخدام المباشر يتطلب اتصالاً دائماً بالإنترنت طوال فترة العمل، بينما التنصيب المحلي يُمكّن المستخدم من العمل بدون الحاجة للإنترنت، مما يضمن استمرارية العمل في جميع الأوقات.</div>
+    </div>
+    <div class="exam-q">
+      <span class="q-num">4</span><span class="q-text">علّل: لماذا يستخدم Switch جدول عناوين MAC؟</span>
+      <div class="answer-box"><div class="answer-label">الإجابة:</div>لأن المحول يحتاج إلى معرفة رقم المنفذ الذي يجب أن يُحوِّل الرسالة من خلاله للوصول إلى الجهاز الهدف. بدون هذا الجدول سيُرسِل البيانات على جميع المنافذ (كالـHUB)، مما يُسبب ازدحاماً غير ضروري في الشبكة.</div>
+    </div>
+  </div>
+
+  <!-- القسم الخامس: مقارنة -->
+  <div class="exam-type">🟠 القسم الخامس: مقارنة (6 علامات)</div>
+  <div class="card">
+    <div class="exam-q">
+      <span class="q-num">1</span><span class="q-text">قارن بين عنوان MAC وعنوان IP من حيث: الحجم، النظام، المصدر، نطاق الاستخدام</span>
+      <div class="answer-box">
+        <div class="answer-label">الإجابة:</div>
+        <table class="styled-table" style="font-size:0.8rem">
+          <thead><tr><th>الوجه</th><th>MAC</th><th>IP</th></tr></thead>
+          <tbody>
+            <tr><td>الحجم</td><td>48 بت</td><td>32 بت</td></tr>
+            <tr><td>النظام</td><td>سداسي عشري</td><td>عشري</td></tr>
+            <tr><td>المصدر</td><td>المصنع</td><td>المدير/نظام التشغيل</td></tr>
+            <tr><td>النطاق</td><td>داخل الشبكة المحلية</td><td>بين الشبكات (إنترنت)</td></tr>
+            <tr><td>النوع</td><td>فيزيائي</td><td>منطقي</td></tr>
+            <tr><td>الجهاز</td><td>Switch</td><td>Router</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="exam-q">
+      <span class="q-num">2</span><span class="q-text">قارن بين واجهة Designer وواجهة Blocks في برنامج App Inventor</span>
+      <div class="answer-box">
+        <div class="answer-label">الإجابة:</div>
+        <strong>Designer:</strong> تُستخدم لبناء الشكل العام (الواجهة المرئية) للتطبيق - السحب والإفلات<br>
+        <strong>Blocks:</strong> تُستخدم لبناء اللبنات البرمجية (المنطق والأوامر) للتطبيق - ربط القطع البرمجية
+      </div>
+    </div>
+  </div>
+
+  <!-- القسم السادس: مسائل حسابية -->
+  <div class="exam-type">🟤 القسم السادس: مسائل حسابية (4 علامات)</div>
+  <div class="card">
+    <div class="exam-q">
+      <span class="q-num">1</span><span class="q-text">إذا كان عنوان IP: 10.168.50.25 وقناع الشبكة: 255.0.0.0 - حدد عنوان الشبكة وعنوان الجهاز</span>
+      <div class="answer-box">
+        <div class="answer-label">الإجابة:</div>
+        255 → جزء الشبكة (1 خانة) / 0.0.0 → جزء الجهاز (3 خانات)<br>
+        <strong>عنوان الشبكة:</strong> 10<br>
+        <strong>عنوان الجهاز:</strong> 168.50.25
+      </div>
+    </div>
+    <div class="exam-q">
+      <span class="q-num">2</span><span class="q-text">كم عدد الأرقام السداسية العشرية في عنوان MAC؟ وضّح بالحساب.</span>
+      <div class="answer-box">
+        <div class="answer-label">الإجابة:</div>
+        عنوان MAC = 48 بت<br>
+        كل 4 بت = رقم سداسي عشري واحد<br>
+        عدد الأرقام = 48 ÷ 4 = <strong>12 رقماً سداسي عشري</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- القسم السابع: تفكير وتطبيق -->
+  <div class="exam-type">🧠 القسم السابع: تفكير وتطبيق (نوعي وزاري)</div>
+  <div class="card">
+    <div class="exam-q">
+      <span class="q-num">1</span><span class="q-text">اشرح كيف يعمل محول الشبكة Switch عند استقبال أول إطار من جهاز جديد على الشبكة؟</span>
+      <div class="answer-box">
+        <div class="answer-label">الإجابة الكاملة:</div>
+        1. يستقبل المحول الإطار القادم من الجهاز<br>
+        2. يقرأ <strong>عنوان MAC المصدر</strong> من رأس الإطار<br>
+        3. يُضيف هذا العنوان في <strong>جدول عناوين MAC</strong> مقترناً برقم المنفذ الذي جاء منه<br>
+        4. يقرأ <strong>عنوان MAC الهدف</strong> من الإطار<br>
+        5. يبحث عنه في الجدول - إن لم يجده أرسله لجميع المنافذ<br>
+        6. يتحقق من <strong>FCS</strong> في ذيل الإطار، إن كان تالفاً تخلص منه<br>
+        7. إن كان صحيحاً أرسله للمنفذ الصحيح
+      </div>
+    </div>
+    <div class="exam-q">
+      <span class="q-num">2</span><span class="q-text">صمّم تطبيق بسيط باستخدام App Inventor يعرض صورة معلم أثري فلسطيني عند النقر على موقعه، كيف ستبرمجه؟</span>
+      <div class="answer-box">
+        <div class="answer-label">الإجابة المقترحة:</div>
+        <strong>واجهة Designer:</strong><br>
+        - إضافة Canvas كخلفية<br>
+        - إضافة Ball للموقع على الخريطة<br>
+        - إضافة ImageSprite للصورة<br>
+        <strong>واجهة Blocks:</strong><br>
+        - Screen.Initialize → ImageSprite.Visible = false<br>
+        - Ball.TouchDown → ImageSprite.Visible = true<br>
+        - ImageSprite.Touched → ImageSprite.Visible = false
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========= NIGHT STUDY ========= -->
+<div class="section" id="nightstudy">
+  <div class="unit-header" style="background:linear-gradient(135deg,#0a0a1e,#1a1a40); border-right:5px solid var(--accent3);">
+    <h2>🌙 ورقة الليلة - قبل الامتحان مباشرة</h2>
+    <p style="color:rgba(255,255,255,0.7)">أهم ما يجب مراجعته في آخر لحظة</p>
+  </div>
+
+  <div class="review-grid">
+    <div class="review-card rc-pink">
+      <div class="review-card-title" style="color:var(--accent2)">🔑 مفاتيح الإجابة السريعة</div>
+      <ul class="bullet-list">
+        <li><strong>App Inventor</strong> = تطوير بدون كود، للأندرويد</li>
+        <li><strong>Designer</strong> = الشكل / <strong>Blocks</strong> = البرمجة</li>
+        <li><strong>.aia</strong> = للتعديل / <strong>.apk</strong> = للتثبيت</li>
+        <li><strong>3 طرق معاينة:</strong> AI Companion / USB / Emulator</li>
+        <li><strong>Canvas.TouchUp</strong> = إيقاف الحركة</li>
+      </ul>
+    </div>
+    <div class="review-card rc-blue">
+      <div class="review-card-title" style="color:var(--accent4)">🏷️ جدول المقارنة الذهبي</div>
+      <table style="font-size:0.78rem; width:100%; border-collapse:collapse;">
+        <tr style="color:var(--accent4)"><td><strong>MAC</strong></td><td><strong>IP</strong></td></tr>
+        <tr><td>48 بت</td><td>32 بت</td></tr>
+        <tr><td>سداسي عشري</td><td>عشري</td></tr>
+        <tr><td>فيزيائي</td><td>منطقي</td></tr>
+        <tr><td>Switch</td><td>Router</td></tr>
+        <tr><td>Frame</td><td>Packet</td></tr>
+        <tr><td>لا يتغير</td><td>يتغير</td></tr>
+      </table>
+    </div>
+    <div class="review-card rc-green">
+      <div class="review-card-title" style="color:var(--accent5)">📦 أجزاء الإطار (4 أجزاء)</div>
+      <ol class="steps" style="padding-right:40px">
+        <li>تفحص الأخطاء (FCS)</li>
+        <li>جسم الرسالة (صورة، نص، فيديو)</li>
+        <li>عنوان المصدر (aa)</li>
+        <li>عنوان الهدف (bb)</li>
+      </ol>
+      <p style="font-size:0.8rem; color:var(--text-dim); margin-top:8px">FCS في الذيل، عنوان الهدف في الرأس</p>
+    </div>
+    <div class="review-card rc-orange">
+      <div class="review-card-title" style="color:var(--accent3)">🧮 Subnet Mask القاعدة</div>
+      <ul class="bullet-list">
+        <li><strong>255</strong> = جزء الشبكة</li>
+        <li><strong>0</strong> = جزء الجهاز</li>
+        <li>255.255.255.0 → شبكة 3 خانات</li>
+        <li>255.255.0.0 → شبكة 2 خانات</li>
+        <li>255.0.0.0 → شبكة 1 خانة</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-title">🎯 الأسئلة الأكثر توقعاً في الامتحان</div>
+  <div style="display:grid; gap:10px;">
+    <div class="def-box"><div class="def-term">س1 المتوقع (تعريف):</div><div class="def-text">عرّف عنوان MAC / Switch / FCS / Subnet Mask / IPv4</div></div>
+    <div class="def-box"><div class="def-term">س2 المتوقع (علّل):</div><div class="def-text">علّل: لماذا عنوان MAC فريد / لماذا يستخدم Switch جدول MAC / لماذا يحتاج نظام الشبكة إلى Subnet Mask</div></div>
+    <div class="def-box"><div class="def-term">س3 المتوقع (مقارنة):</div><div class="def-text">قارن بين MAC وIP / قارن بين Designer وBlocks / قارن بين Frame وPacket</div></div>
+    <div class="def-box"><div class="def-term">س4 المتوقع (خطوات):</div><div class="def-text">اشرح كيفية عمل Switch / خطوات حفظ التطبيق في App Inventor / طرق معاينة التطبيق</div></div>
+    <div class="def-box"><div class="def-term">س5 المتوقع (حسابي):</div><div class="def-text">مسألة في Subnet Mask: حدد عنوان الشبكة وعنوان الجهاز / حساب عدد الأرقام في MAC</div></div>
+  </div>
+</div>
+
+<!-- ========= ANSWERS ========= -->
+<div class="section" id="answers">
+  <div class="unit-header" style="background:linear-gradient(135deg,#0a2a0a,#0d4a1a); border-right:5px solid var(--accent5);">
+    <h2>✅ بنك الأسئلة الإضافي + الاختبار النهائي</h2>
+  </div>
+
+  <div class="sec-title">📚 بنك الأسئلة مع الإجابات الكاملة</div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-green">✅</div>بنك القسم الأول: تطبيقات الهواتف — أسئلة وإجابات</div>
+
+    <div class="exam-q"><span class="q-num">1</span><span class="q-text">ما الميزة الرئيسية التي تجعل App Inventor مناسباً للمبتدئين؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>لا يحتاج إلى كتابة كود برمجي؛ يعتمد على <strong>سحب وإفلات اللبنات (Blocks)</strong> التي تحتوي على أكواد جاهزة يمكن تجميعها وربطها لبناء تطبيقات كاملة.</div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">2</span><span class="q-text">من طوّر برنامج App Inventor أولاً؟ ومن يتولى تطويره الآن؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>طوّرته <strong>شركة Google (جوجل)</strong> في البداية، ثم تحوّل إلى <strong>معهد MIT</strong> الأمريكي الذي يتولى تطويره حتى الآن.</div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">3</span><span class="q-text">ما الفرق بين Scratch وApp Inventor؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>
+        <table class="styled-table" style="font-size:0.82rem">
+          <thead><tr><th>وجه المقارنة</th><th>Scratch</th><th>App Inventor</th></tr></thead>
+          <tbody>
+            <tr><td>المنصة</td><td>الحاسوب الشخصي</td><td>أجهزة الأندرويد</td></tr>
+            <tr><td>المطوّر</td><td>MIT</td><td>Google ثم MIT</td></tr>
+            <tr><td>أسلوب البرمجة</td><td>لبنات مرئية</td><td>لبنات مرئية</td></tr>
+            <tr><td>الناتج</td><td>تطبيق على الحاسوب</td><td>تطبيق .apk للأندرويد</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">4</span><span class="q-text">ما وظيفة أداة Canvas في App Inventor؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div><strong>Canvas</strong> هي لوحة رسم من مجموعة Drawing and Animation، تُستخدم كخلفية للتطبيق، وتُمكِّن من وضع الصور المتحركة (ImageSprite) والنقاط (Ball) عليها، ويمكن ضبط خاصيتي Width وHeight لتكون ملء الشاشة.</div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">5</span><span class="q-text">ما وظيفة أداة Ball في نشاط المدن الفلسطينية؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div><strong>Ball</strong> تمثّل <strong>النقطة السوداء</strong> الدالة على موقع المدينة الفلسطينية على خريطة فلسطين. عند النقر عليها يظهر اسم المدينة وصورتها. يتم ضبط خاصية <strong>Radius = 5</strong> لتحديد حجم النقطة.</div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">6</span><span class="q-text">ما وظيفة الحدث Screen.Initialize؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>يُنفَّذ هذا الحدث <strong>عند بدء تشغيل التطبيق</strong> أول مرة. في نشاط المدن الفلسطينية، يُستخدم لإخفاء صور المدن (Visible = false) بحيث تكون الشاشة تعرض الخريطة والنقاط فقط عند البداية.</div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">7</span><span class="q-text">ما الفرق بين حدث TouchDown وحدث Touched؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>
+        <strong>TouchDown:</strong> يُنفَّذ <strong>فور أول تماس</strong> الإصبع بالشاشة (الضغط الأولي) — يُستخدم لإظهار صورة المدينة<br>
+        <strong>Touched:</strong> يُنفَّذ عند اكتمال لمس الكائن (ضغط وإفلات) — يُستخدم لإخفاء صورة المدينة<br>
+        <strong>TouchUp:</strong> يُنفَّذ عند رفع الإصبع — يُستخدم لإيقاف الحركة
+      </div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">8</span><span class="q-text">كيف تُوقف حركة الصور في شاشة الافتتاحية؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>
+        عند لمس الشاشة (Canvas.TouchUp) يتم:<br>
+        <div class="code-block">when Canvas1.TouchUp
+do  set Clock1.TimerEnabled to false   ← إيقاف الساعة = إيقاف الحركة
+    open another screen screenName "Screen2"  ← الانتقال للشاشة الرئيسية</div>
+      </div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">9</span><span class="q-text">ما وظيفة الأمر "open another screen"؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>يُستخدم للانتقال من شاشة إلى أخرى داخل التطبيق. مثلاً: <code>open another screen screenName "Screen2"</code> ينقل المستخدم من الشاشة الافتتاحية إلى الشاشة الرئيسية (Screen2).</div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">10</span><span class="q-text">اذكر الخطوات الثلاث لحفظ التطبيق وتحميله</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>
+        <ol class="steps">
+          <li>من قائمة <strong>Project</strong> اختر <strong>Save Project</strong> (حفظ المشروع)</li>
+          <li>من قائمة <strong>Build</strong> اختر <strong>App (save .apk to my computer)</strong></li>
+          <li>اختر مكان الحفظ واسماً للملف → يُحفظ بصيغة <strong>.apk</strong> جاهز للتثبيت</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">11</span><span class="q-text">ما ميزة استخدام القوالب الجاهزة في App Inventor؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>توفر القوالب الجاهزة عدداً كبيراً من البرامج والتطبيقات المجانية يمكن الاستعانة بها، والتعديل عليها وتطويرها بدلاً من برمجتها من الصفر، مما يوفر الوقت والجهد ويشجع على التعاون وتبادل الأفكار.</div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">12</span><span class="q-text">ما الأمر الذي يساعدك على استيراد ملف .aia إلى حسابك؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>من قائمة <strong>Projects</strong> اختر <strong>Import project (.aia) from my computer</strong> لاستيراد مشروع موجود على حاسوبك إلى حسابك في App Inventor.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="card-icon icon-blue">✅</div>بنك القسم الثاني: الشبكات — أسئلة وإجابات</div>
+
+    <div class="exam-q"><span class="q-num">1</span><span class="q-text">ما وظيفة طبقة ربط البيانات؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>تعمل على <strong>تنظيم عملية الإرسال</strong> على الوسائط المشتركة بين عدة أجهزة لضمان عدم تداخل الإشارات وضياعها. كما توفر نظام العنونة الفيزيائية (MAC) داخل الشبكة المحلية.</div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">2</span><span class="q-text">اذكر جهازين من أجهزة طبقة ربط البيانات</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>
+        <strong>1. بطاقة واجهة الشبكة (NIC - Network Interface Card)</strong><br>
+        <strong>2. محول الشبكة المحلية (LAN Switch)</strong>
+      </div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">3</span><span class="q-text">ما وظيفة بطاقة واجهة الشبكة NIC؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>هي الواجهة التي تربط جهاز الحاسوب بالوسيط (سلكياً أو لاسلكياً)، وتتحكم في الإرسال بحيث لا تُرسِل أي بيانات إلا بعد التأكد من <strong>خلو الوسيط من الإشارات</strong>.</div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">4</span><span class="q-text">لماذا يُصنَّف عنوان MAC كعنوان فيزيائي؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>لأنه يُنشئه المصنّع بشكل مادي (فيزيائي) مباشرةً على بطاقة الشبكة أثناء التصنيع، ويبقى ثابتاً لا يتغير مهما تغيرت الشبكة.</div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">5</span><span class="q-text">حوّل الثنائي 1010 إلى سداسي عشري</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>
+        من جدول التحويل: 1010 = <strong>A</strong><br>
+        (لأن 1010 ثنائي = 10 عشري = A سداسي عشري)
+      </div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">6</span><span class="q-text">حوّل السداسي عشري F إلى ثنائي</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>
+        من جدول التحويل: F = <strong>1111</strong> ثنائي<br>
+        (لأن F = 15 عشري = 1111 ثنائي)
+      </div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">7</span><span class="q-text">كم عنوان MAC يمكن أن يغطيه 48 بت؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>
+        عدد العناوين الممكنة = <strong>2⁴⁸</strong><br>
+        = 281,474,976,710,656 عنوان مختلف (≈ 281 تريليون)
+      </div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">8</span><span class="q-text">اشرح خطوات معرفة عنوان MAC في نظام Windows</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>
+        <ol class="steps">
+          <li>افتح قائمة Run واكتب <strong>cmd</strong> ثم اضغط OK</li>
+          <li>في نافذة الأوامر اكتب: <strong>ipconfig /all</strong> ثم Enter</li>
+          <li>ابحث عن حقل <strong>Physical Address</strong> — ستجد فيه عنوان MAC</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">9</span><span class="q-text">اشرح خطوات معرفة عنوان MAC في الأندرويد</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>
+        <ol class="steps">
+          <li>افتح <strong>الإعدادات (Settings)</strong></li>
+          <li>اختر <strong>About Device</strong> (حول الجهاز)</li>
+          <li>اختر <strong>Status</strong> (الحالة)</li>
+          <li>ابحث عن <strong>Wi-Fi MAC address</strong></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">10</span><span class="q-text">ما مخطط الشبكة الذي يستخدمه Switch؟ عرّفه</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>يستخدم <strong>المخطط النجمي (Star Topology)</strong>: مخطط يربط أجهزة الحاسوب عبر نقطة مركزية (هي المحول Switch) ترتبط بها جميع أجهزة الحاسوب في الشبكة.</div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">11</span><span class="q-text">ما الفرق بين الإطار (Frame) والحزمة (Packet)؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>
+        <table class="styled-table" style="font-size:0.82rem">
+          <thead><tr><th>وجه المقارنة</th><th>الإطار (Frame)</th><th>الحزمة (Packet)</th></tr></thead>
+          <tbody>
+            <tr><td>الطبقة</td><td>الطبقة 2 (ربط البيانات)</td><td>الطبقة 3 (الشبكة)</td></tr>
+            <tr><td>نوع العنونة</td><td>عنوان MAC (فيزيائي)</td><td>عنوان IP (منطقي)</td></tr>
+            <tr><td>الجهاز</td><td>Switch</td><td>Router</td></tr>
+            <tr><td>النطاق</td><td>داخل الشبكة المحلية</td><td>بين الشبكات</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">12</span><span class="q-text">ما الجهاز المسؤول عن توجيه الحزم بين الشبكات؟</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div><strong>الموجّه (Router)</strong> — يقوم بتوجيه الحزم (Packets) من الشبكة المصدر إلى الشبكة الهدف عبر أقصر الطرق اعتماداً على عنوان IP الهدف الموجود في رأس الحزمة.</div>
+    </div>
+
+    <div class="exam-q"><span class="q-num">13</span><span class="q-text">IP: 172.16.100.50 مع Subnet Mask: 255.255.0.0 — حدد عنوان الشبكة وعنوان الجهاز</span>
+      <div class="answer-box"><div class="answer-label">✅ الإجابة:</div>
+        <strong>قراءة Subnet Mask:</strong> 255.255.0.0<br>
+        → خانتان بـ255 = جزء الشبكة (2 خانة) | خانتان بـ0 = جزء الجهاز (2 خانة)<br>
+        <strong>عنوان الشبكة:</strong> <span style="color:var(--accent4)">172.16</span><br>
+        <strong>عنوان الجهاز:</strong> <span style="color:var(--accent5)">100.50</span>
+      </div>
+    </div>
+  </div>
+
+  <hr class="section-divider">
+  <div class="sec-title">🏆 الاختبار النهائي الشامل</div>
+
+  <div class="exam-type">القسم الأول: اختيار من متعدد</div>
+
+  <div class="exam-q">
+    <span class="q-num">1</span><span class="q-text">أي من التالي صحيح بشأن عنوان MAC؟</span>
+    <ul class="q-options">
+      <li>أ- يتغير مع كل اتصال بالإنترنت</li>
+      <li>ب- يتكون من 32 بت</li>
+      <li class="correct">ج- ينشئه المصنع وهو فريد لكل بطاقة في العالم ✓</li>
+      <li>د- يُستخدم للاتصال بين الشبكات المختلفة</li>
+    </ul>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">2</span><span class="q-text">الطريقة الثالثة لمعاينة تطبيق App Inventor عندما لا يتوفر هاتف أندرويد هي:</span>
+    <ul class="q-options">
+      <li>أ- Companion</li>
+      <li>ب- USB</li>
+      <li class="correct">ج- Emulator ✓</li>
+      <li>د- Bluetooth</li>
+    </ul>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">3</span><span class="q-text">في بنية الإطار، أي حقل يكون في الذيل؟</span>
+    <ul class="q-options">
+      <li>أ- عنوان الهدف</li>
+      <li>ب- عنوان المصدر</li>
+      <li>ج- جسم الرسالة</li>
+      <li class="correct">د- FCS ✓</li>
+    </ul>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">4</span><span class="q-text">مع Subnet Mask = 255.255.255.0، كم عدد العناوين الممكنة للأجهزة؟</span>
+    <ul class="q-options">
+      <li>أ- 2¹⁶</li>
+      <li class="correct">ب- 2⁸ = 256 ✓</li>
+      <li>ج- 2³²</li>
+      <li>د- 2²⁴</li>
+    </ul>
+  </div>
+
+  <div class="exam-q">
+    <span class="q-num">5</span><span class="q-text">في نشاط الشاشة الافتتاحية، ما اللبنة البرمجية المستخدمة لتوليد رقم عشوائي؟</span>
+    <ul class="q-options">
+      <li>أ- Clock.Timer</li>
+      <li>ب- ImageSprite.Speed</li>
+      <li class="correct">ج- random integer from (Math) ✓</li>
+      <li>د- Canvas.TouchUp</li>
+    </ul>
+  </div>
+
+  <div class="exam-type">القسم الثاني: صح أو خطأ</div>
+  <div class="card">
+    <table class="styled-table">
+      <thead><tr><th>#</th><th>العبارة</th><th>الإجابة</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>App Inventor يدعم تطوير تطبيقات iOS</td><td style="color:var(--accent2)">❌ خطأ</td></tr>
+        <tr><td>2</td><td>عنوان MAC فريد لكل بطاقة شبكة في العالم</td><td style="color:var(--accent5)">✅ صح</td></tr>
+        <tr><td>3</td><td>بنية الرسالة في الطبقة 3 تسمى Frame</td><td style="color:var(--accent2)">❌ خطأ (Packet)</td></tr>
+        <tr><td>4</td><td>قيمة 255 في Subnet Mask تمثل جزء الشبكة</td><td style="color:var(--accent5)">✅ صح</td></tr>
+        <tr><td>5</td><td>AccelerometerSensor تظهر على شاشة التطبيق</td><td style="color:var(--accent2)">❌ خطأ (مخفية)</td></tr>
+        <tr><td>6</td><td>IPv4 يتكون من 4 خانات كل خانة 8 بت</td><td style="color:var(--accent5)">✅ صح</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="exam-type">القسم الثالث: أسئلة مقالية</div>
+  <div class="card">
+    <div class="exam-q">
+      <span class="q-num">1</span><span class="q-text">اشرح بشكل مفصل كيف يقوم محول الشبكة Switch بتوجيه الرسائل وكيف يبني جدول عناوين MAC</span>
+      <div class="answer-box">
+        <div class="answer-label">نموذج الإجابة:</div>
+        <strong>بناء جدول MAC:</strong><br>
+        عندما يستقبل المحول رسالة لأول مرة، يقرأ عنوان MAC المصدر من رأس الإطار ويضيفه في الجدول مقترناً برقم المنفذ الذي وصلت منه الرسالة. تتكرر هذه العملية مع كل رسالة جديدة حتى يكتمل الجدول بجميع عناوين الأجهزة.<br><br>
+        <strong>توجيه الرسالة:</strong><br>
+        يقرأ المحول عنوان MAC الهدف من رأس الإطار، يبحث عنه في الجدول، إذا وجده يرسل الإطار للمنفذ المحدد فقط. كما يتحقق من FCS لضمان سلامة الإطار، وإذا كان تالفاً يتخلص منه.
+      </div>
+    </div>
+    <div class="exam-q">
+      <span class="q-num">2</span><span class="q-text">اذكر الأسباب التي تجعل تعلم برمجة تطبيقات الهواتف مهماً في هذا العصر</span>
+      <div class="answer-box">
+        <div class="answer-label">نموذج الإجابة:</div>
+        تعلم البرمجة في عمر مبكر يفيد في: تنمية مهارات التفكير المنطقي والرياضي وحل المشكلات والتقويم والتحليل، بالإضافة إلى مهارات التواصل الاجتماعي والعمل الجماعي والتعاون. جميعها مهارات ضرورية للنجاح والمنافسة في هذا العصر الذي يعتمد على التكنولوجيا والسرعة. كما أن وظيفة مطور التطبيقات الذكية باتت من أكثر الوظائف طلباً حول العالم.
+      </div>
+    </div>
+  </div>
+
+  <div class="note-box" style="margin-top:30px; font-size:1.1rem;">
+    <span class="note-icon">🌟</span>
+    <div class="note-text">
+      <strong>بالتوفيق في امتحانك!</strong><br>
+      راجع هذا الملخص يوم الامتحان، وركز على الجداول المقارنة، والتعريفات، والخطوات العملية.<br>
+      <em style="color:var(--text-dim)">تم تجميع هذا الملخص من الصفحات 39-51 و 93-105 من كتاب التكنولوجيا الفلسطيني</em>
+    </div>
+  </div>
+</div>
+
+<script>
+function showTab(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 80, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
